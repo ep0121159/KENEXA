@@ -1,1 +1,173 @@
 
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KONEXA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f7ff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 30px 22px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #00000012;
+  text-align: center;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  background: #1769e0;
+  color: white;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: bold;
+  margin: 0 auto 15px;
+}
+
+h1 {
+  color: #1769e0;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #65738a;
+  margin-bottom: 28px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 1px solid #dce4f0;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #1769e0;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #1769e0;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.switch {
+  margin-top: 22px;
+  color: #1769e0;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+footer {
+  color: #99a4b5;
+  font-size: 12px;
+  margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">K</div>
+
+  <h1>KONEXA</h1>
+
+  <p class="subtitle">
+    Konekte ak moun ou renmen yo.
+  </p>
+
+  <div id="form">
+    <input type="email" placeholder="Adrès imel ou">
+    <input type="password" placeholder="Modpas ou">
+
+    <button onclick="login()">
+      Konekte
+    </button>
+  </div>
+
+  <p class="switch" onclick="toggleForm()" id="switch">
+    Ou poko gen kont? Kreye youn
+  </p>
+
+  <footer>
+    KONEXA © 2026 — Konekte san limit.
+  </footer>
+
+</div>
+
+<script>
+let signup = false;
+
+function toggleForm() {
+  signup = !signup;
+
+  if (signup) {
+    document.getElementById("form").innerHTML = `
+      <input type="text" placeholder="Non konplè ou">
+      <input type="text" placeholder="Non itilizatè">
+      <input type="email" placeholder="Adrès imel ou">
+      <input type="password" placeholder="Kreye yon modpas">
+      <button onclick="register()">Kreye kont mwen</button>
+    `;
+
+    document.getElementById("switch").innerText =
+      "Ou deja gen kont? Konekte";
+  } else {
+    document.getElementById("form").innerHTML = `
+      <input type="email" placeholder="Adrès imel ou">
+      <input type="password" placeholder="Modpas ou">
+      <button onclick="login()">Konekte</button>
+    `;
+
+    document.getElementById("switch").innerText =
+      "Ou poko gen kont? Kreye youn";
+  }
+}
+
+function login() {
+  alert("Byenvini sou KONEXA!");
+}
+
+function register() {
+  alert("Enskripsyon KONEXA ap vini!");
+}
+</script>
+
+</body>
+</html>
