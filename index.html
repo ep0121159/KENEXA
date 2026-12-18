@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KONEXA</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 * {
   box-sizing: border-box;
@@ -16,55 +18,65 @@
 
 body {
   background: #f3f7ff;
+  color: #172554;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
 }
 
-.container {
-  width: 100%;
-  max-width: 400px;
-  background: white;
-  padding: 30px 22px;
-  border-radius: 22px;
-  box-shadow: 0 8px 30px #00000012;
+header {
+  background: #1769e0;
+  color: white;
+  padding: 22px;
   text-align: center;
 }
 
 .logo {
-  width: 75px;
-  height: 75px;
-  background: #1769e0;
-  color: white;
-  border-radius: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 65px;
+  height: 65px;
+  background: white;
+  color: #1769e0;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
   font-size: 38px;
   font-weight: bold;
-  margin: 0 auto 15px;
+  margin: auto auto 10px;
 }
 
-h1 {
+header h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin-top: 6px;
+}
+
+.container {
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #00000012;
+}
+
+h2 {
   color: #1769e0;
-  font-size: 32px;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  color: #65738a;
-  margin-bottom: 28px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 input {
   width: 100%;
-  padding: 15px;
-  margin-bottom: 14px;
-  border: 1px solid #dce4f0;
-  border-radius: 12px;
-  font-size: 16px;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #d5e1f5;
+  border-radius: 10px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -74,99 +86,398 @@ input:focus {
 
 button {
   width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
+  padding: 14px;
   background: #1769e0;
   color: white;
-  font-size: 17px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
   font-weight: bold;
-  margin-top: 8px;
+  margin-top: 12px;
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
 }
 
 .switch {
-  margin-top: 22px;
+  text-align: center;
+  margin-top: 18px;
   color: #1769e0;
   cursor: pointer;
-  font-size: 15px;
+}
+
+#message {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.welcome {
+  text-align: center;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  background: #e5efff;
+  color: #1769e0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 10px auto 20px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.feature {
+  background: #edf4ff;
+  padding: 20px 8px;
+  border-radius: 12px;
+  text-align: center;
+  color: #1769e0;
+  font-weight: bold;
 }
 
 footer {
-  color: #99a4b5;
+  text-align: center;
+  color: #8291aa;
   font-size: 12px;
-  margin-top: 28px;
+  margin: 30px 0;
 }
 </style>
 </head>
 
 <body>
 
+<header>
+  <div class="logo">K</div>
+  <h1>KONEXA</h1>
+  <p>Konekte ak tout moun, nenpòt kote.</p>
+</header>
+
 <div class="container">
 
-  <div class="logo">K</div>
+  <!-- INSCRIPTION -->
+  <div class="card" id="signup">
+    <h2>Kreye kont ou</h2>
 
-  <h1>KONEXA</h1>
+    <input id="fullname" type="text"
+    placeholder="Non konplè">
 
-  <p class="subtitle">
-    Konekte ak moun ou renmen yo.
-  </p>
+    <input id="username" type="text"
+    placeholder="Non itilizatè">
 
-  <div id="form">
-    <input type="email" placeholder="Adrès imel ou">
-    <input type="password" placeholder="Modpas ou">
+    <input id="phone" type="tel"
+    placeholder="Nimewo telefòn (opsyonèl)">
 
-    <button onclick="login()">
-      Konekte
+    <input id="email" type="email"
+    placeholder="Adrès imel">
+
+    <input id="password" type="password"
+    placeholder="Modpas (omwen 6 karaktè)">
+
+    <button id="signupBtn" onclick="register()">
+      ENSKRI
+    </button>
+
+    <p class="switch" onclick="showLogin()">
+      Ou deja gen kont? Konekte
+    </p>
+  </div>
+
+  <!-- KONEKSYON -->
+  <div class="card hidden" id="login">
+    <h2>Byenveni sou KONEXA</h2>
+
+    <input id="loginEmail" type="email"
+    placeholder="Adrès imel">
+
+    <input id="loginPassword" type="password"
+    placeholder="Modpas">
+
+    <button id="loginBtn" onclick="login()">
+      KONEKTE
+    </button>
+
+    <p class="switch" onclick="showSignup()">
+      Ou poko gen kont? Enskri
+    </p>
+  </div>
+
+  <!-- PAJ AKÈY -->
+  <div class="card hidden" id="home">
+    <div class="welcome">
+      <div class="avatar" id="avatar">K</div>
+      <h2>Byenveni sou KONEXA!</h2>
+      <p id="welcomeName"></p>
+      <p id="welcomeUsername"></p>
+    </div>
+
+    <div class="features">
+      <div class="feature">💬<br>Mesaj</div>
+      <div class="feature">👥<br>Zanmi</div>
+      <div class="feature">📞<br>Apèl</div>
+      <div class="feature">📸<br>Istwa</div>
+      <div class="feature">🎬<br>Reels</div>
+      <div class="feature">👤<br>Pwofil</div>
+    </div>
+
+    <button onclick="logout()">
+      Dekonekte
     </button>
   </div>
 
-  <p class="switch" onclick="toggleForm()" id="switch">
-    Ou poko gen kont? Kreye youn
-  </p>
-
-  <footer>
-    KONEXA © 2026 — Konekte san limit.
-  </footer>
+  <p id="message"></p>
 
 </div>
 
+<footer>
+  © 2026 KONEXA - Tout dwa rezève.
+</footer>
+
 <script>
-let signup = false;
 
-function toggleForm() {
-  signup = !signup;
+// KONEXA - KONEKSYON SUPABASE
 
-  if (signup) {
-    document.getElementById("form").innerHTML = `
-      <input type="text" placeholder="Non konplè ou">
-      <input type="text" placeholder="Non itilizatè">
-      <input type="email" placeholder="Adrès imel ou">
-      <input type="password" placeholder="Kreye yon modpas">
-      <button onclick="register()">Kreye kont mwen</button>
-    `;
+const SUPABASE_URL =
+"https://xrwnvmyekrwiftamacny.supabase.co";
 
-    document.getElementById("switch").innerText =
-      "Ou deja gen kont? Konekte";
-  } else {
-    document.getElementById("form").innerHTML = `
-      <input type="email" placeholder="Adrès imel ou">
-      <input type="password" placeholder="Modpas ou">
-      <button onclick="login()">Konekte</button>
-    `;
+const SUPABASE_KEY =
+"sb_publishable_dY0HxSJA1N_hVMAKlVCn1Q_btquU9re";
 
-    document.getElementById("switch").innerText =
-      "Ou poko gen kont? Kreye youn";
+const supabaseClient =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showMessage(text, success = false) {
+  const el = document.getElementById("message");
+  el.textContent = text;
+  el.style.color = success ? "green" : "red";
+}
+
+function showSignup() {
+  document.getElementById("signup").classList.remove("hidden");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("home").classList.add("hidden");
+  showMessage("");
+}
+
+function showLogin() {
+  document.getElementById("signup").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("home").classList.add("hidden");
+  showMessage("");
+}
+
+function showHome() {
+  document.getElementById("signup").classList.add("hidden");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  showMessage("");
+}
+
+// ENSKRIPSYON
+
+async function register() {
+
+  const btn = document.getElementById("signupBtn");
+
+  const fullname =
+    document.getElementById("fullname").value.trim();
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  const phone =
+    document.getElementById("phone").value.trim();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (!fullname || !username || !email || !password) {
+    return showMessage("Tanpri ranpli tout chan obligatwa yo.");
+  }
+
+  if (password.length < 6) {
+    return showMessage("Modpas la dwe gen omwen 6 karaktè.");
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Tanpri tann...";
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: fullname,
+            username: username,
+            phone: phone
+          }
+        }
+      });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await loadProfile();
+    } else {
+      showMessage(
+        "Kont ou kreye! Verifye imel ou pou konfime enskripsyon an.",
+        true
+      );
+    }
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "ENSKRI";
   }
 }
 
-function login() {
-  alert("Byenvini sou KONEXA!");
+// KONEKSYON
+
+async function login() {
+
+  const btn = document.getElementById("loginBtn");
+
+  const email =
+    document.getElementById("loginEmail").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    return showMessage("Antre imel ou ak modpas ou.");
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Koneksyon an ap fèt...";
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    await loadProfile();
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "KONEKTE";
+  }
 }
 
-function register() {
-  alert("Enskripsyon KONEXA ap vini!");
+// CHAJMAN PWOFIL
+
+async function loadProfile() {
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) return showLogin();
+
+  const { data: profile, error } =
+    await supabaseClient
+      .from("profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+
+  if (error) {
+    showMessage("Pwoblèm pandan chajman pwofil la: " + error.message);
+    return;
+  }
+
+  if (!profile) {
+    showMessage("Nou pa jwenn pwofil ou a. Tanpri kontakte sipò.");
+    return;
+  }
+
+  document.getElementById("welcomeName").textContent =
+    profile.full_name || "Itilizatè KONEXA";
+
+  document.getElementById("welcomeUsername").textContent =
+    profile.username ? "@" + profile.username : "";
+
+  document.getElementById("avatar").textContent =
+    (profile.full_name || "K").charAt(0).toUpperCase();
+
+  showHome();
 }
+
+// DEKONEKSYON
+
+async function logout() {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    return showMessage(error.message);
+  }
+
+  document.getElementById("loginEmail").value = "";
+  document.getElementById("loginPassword").value = "";
+
+  showLogin();
+}
+
+// VERIFYE SI ITILIZATÈ A DEJA KONEKTE
+
+async function initializeApp() {
+
+  const { data: { session } } =
+    await supabaseClient.auth.getSession();
+
+  if (session) {
+    await loadProfile();
+  } else {
+    showSignup();
+  }
+
+}
+
+supabaseClient.auth.onAuthStateChange(
+  (event, session) => {
+
+    if (event === "SIGNED_OUT") {
+      showLogin();
+    }
+
+  }
+);
+
+initializeApp();
+
 </script>
 
 </body>
