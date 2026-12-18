@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ht">
 <head>
@@ -16,242 +15,463 @@
   font-family: Arial, sans-serif;
 }
 
+:root {
+  --blue: #1769e0;
+  --light: #f3f7ff;
+  --white: #ffffff;
+  --text: #172554;
+}
+
 body {
-  background: #f3f7ff;
-  color: #172554;
+  background: var(--light);
+  color: var(--text);
   min-height: 100vh;
 }
 
+.hidden { display: none !important; }
+
 header {
-  background: #1769e0;
+  background: var(--blue);
   color: white;
-  padding: 22px;
+  padding: 15px;
   text-align: center;
 }
 
 .logo {
-  width: 65px;
-  height: 65px;
+  width: 48px;
+  height: 48px;
   background: white;
-  color: #1769e0;
-  border-radius: 20px;
+  color: var(--blue);
+  border-radius: 15px;
   display: grid;
   place-items: center;
-  font-size: 38px;
+  font-size: 28px;
   font-weight: bold;
-  margin: auto auto 10px;
+  margin: auto auto 6px;
 }
 
 header h1 {
-  font-size: 30px;
+  font-size: 25px;
   letter-spacing: 2px;
-}
-
-header p {
-  margin-top: 6px;
 }
 
 .container {
   max-width: 430px;
-  margin: 30px auto;
-  padding: 20px;
+  margin: 20px auto;
+  padding: 15px;
 }
 
 .card {
   background: white;
-  padding: 25px;
+  padding: 22px;
   border-radius: 18px;
-  box-shadow: 0 5px 20px #00000012;
+  box-shadow: 0 5px 20px #00000010;
 }
 
 h2 {
-  color: #1769e0;
+  color: var(--blue);
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
-input {
+input, select {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
   border: 1px solid #d5e1f5;
   border-radius: 10px;
   font-size: 15px;
-  outline: none;
-}
-
-input:focus {
-  border-color: #1769e0;
+  background: white;
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  background: #1769e0;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 12px;
   cursor: pointer;
+  border: none;
 }
 
-button:disabled {
-  opacity: .6;
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--blue);
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-top: 12px;
 }
 
 .switch {
   text-align: center;
+  color: var(--blue);
   margin-top: 18px;
-  color: #1769e0;
   cursor: pointer;
 }
 
 #message {
   text-align: center;
-  margin-top: 14px;
-  font-size: 14px;
+  margin: 14px 0;
   overflow-wrap: anywhere;
 }
 
-.hidden {
-  display: none !important;
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 2px 8px #0000000c;
 }
 
-.welcome {
+.app-header h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.header-icon {
+  font-size: 23px;
+  background: none;
+  padding: 5px;
+}
+
+#app {
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+.page {
+  max-width: 550px;
+  margin: auto;
+  padding: 15px;
+}
+
+.reels-screen {
+  background: #101827;
+  color: white;
+  min-height: 65vh;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  gap: 15px;
+  padding: 25px;
+}
+
+.reels-screen .play {
+  font-size: 65px;
+}
+
+.reels-screen p {
+  color: #cbd5e1;
+}
+
+.reels-actions {
+  display: flex;
+  gap: 25px;
+  margin-top: 20px;
+  font-size: 23px;
+}
+
+.reels-actions button {
+  background: transparent;
+  color: white;
+  font-size: 22px;
+}
+
+.section-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px #0000000b;
+}
+
+.section-card h2 {
+  text-align: left;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #718096;
+}
+
+.empty .big {
+  font-size: 50px;
+  margin-bottom: 15px;
 }
 
 .avatar {
-  width: 75px;
-  height: 75px;
-  background: #e5efff;
-  color: #1769e0;
+  width: 85px;
+  height: 85px;
   border-radius: 50%;
+  background: #e5efff;
+  color: var(--blue);
   display: grid;
   place-items: center;
-  font-size: 30px;
+  font-size: 35px;
   font-weight: bold;
-  margin: 10px auto 20px;
+  margin: 15px auto;
 }
 
-.features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.feature {
-  background: #edf4ff;
-  padding: 20px 8px;
-  border-radius: 12px;
+.profile-info {
   text-align: center;
-  color: #1769e0;
+  line-height: 2;
+}
+
+.language-box {
+  margin-top: 20px;
+}
+
+.language-box label {
+  display: block;
   font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 2px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -3px 15px #00000012;
+  z-index: 10;
+}
+
+.nav-item {
+  flex: 1;
+  background: transparent;
+  color: #8090a8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 5px 0;
+}
+
+.nav-item .symbol {
+  font-size: 23px;
+}
+
+.nav-item.active {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.camera-button .symbol {
+  background: var(--blue);
+  color: white;
+  border-radius: 13px;
+  padding: 7px 12px;
 }
 
 footer {
   text-align: center;
   color: #8291aa;
   font-size: 12px;
-  margin: 30px 0;
+  padding: 20px;
+}
+
+@media (min-width: 600px) {
+  .page { padding: 25px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- AKÈY AVAN KONEKSYON -->
+
+<div id="authArea">
+
 <header>
   <div class="logo">K</div>
   <h1>KONEXA</h1>
-  <p>Konekte ak tout moun, nenpòt kote.</p>
+  <p id="tagline">Konekte ak tout moun, nenpòt kote.</p>
 </header>
 
 <div class="container">
 
-  <!-- INSCRIPTION -->
   <div class="card" id="signup">
-    <h2>Kreye kont ou</h2>
+    <h2 id="signupTitle">Kreye kont ou</h2>
 
-    <input id="fullname" type="text"
-    placeholder="Non konplè">
+    <input id="fullname" placeholder="Non konplè">
+    <input id="username" placeholder="Non itilizatè">
+    <input id="phone" type="tel" placeholder="Nimewo telefòn">
+    <input id="email" type="email" placeholder="Adrès imel">
+    <input id="password" type="password" placeholder="Modpas (omwen 6 karaktè)">
 
-    <input id="username" type="text"
-    placeholder="Non itilizatè">
+    <button class="main-btn" id="signupBtn" onclick="register()">ENSKRI</button>
 
-    <input id="phone" type="tel"
-    placeholder="Nimewo telefòn (opsyonèl)">
-
-    <input id="email" type="email"
-    placeholder="Adrès imel">
-
-    <input id="password" type="password"
-    placeholder="Modpas (omwen 6 karaktè)">
-
-    <button id="signupBtn" onclick="register()">
-      ENSKRI
-    </button>
-
-    <p class="switch" onclick="showLogin()">
+    <p class="switch" id="toLogin" onclick="showLogin()">
       Ou deja gen kont? Konekte
     </p>
   </div>
 
-  <!-- KONEKSYON -->
   <div class="card hidden" id="login">
-    <h2>Byenveni sou KONEXA</h2>
+    <h2 id="loginTitle">Byenveni sou KONEXA</h2>
 
-    <input id="loginEmail" type="email"
-    placeholder="Adrès imel">
+    <input id="loginEmail" type="email" placeholder="Adrès imel">
+    <input id="loginPassword" type="password" placeholder="Modpas">
 
-    <input id="loginPassword" type="password"
-    placeholder="Modpas">
+    <button class="main-btn" id="loginBtn" onclick="login()">KONEKTE</button>
 
-    <button id="loginBtn" onclick="login()">
-      KONEKTE
-    </button>
-
-    <p class="switch" onclick="showSignup()">
+    <p class="switch" id="toSignup" onclick="showSignup()">
       Ou poko gen kont? Enskri
     </p>
   </div>
 
-  <!-- PAJ AKÈY -->
-  <div class="card hidden" id="home">
-    <div class="welcome">
-      <div class="avatar" id="avatar">K</div>
-      <h2>Byenveni sou KONEXA!</h2>
-      <p id="welcomeName"></p>
-      <p id="welcomeUsername"></p>
-    </div>
+  <div id="message"></div>
 
-    <div class="features">
-      <div class="feature">💬<br>Mesaj</div>
-      <div class="feature">👥<br>Zanmi</div>
-      <div class="feature">📞<br>Apèl</div>
-      <div class="feature">📸<br>Istwa</div>
-      <div class="feature">🎬<br>Reels</div>
-      <div class="feature">👤<br>Pwofil</div>
-    </div>
-
-    <button onclick="logout()">
-      Dekonekte
-    </button>
+  <div class="language-box">
+    <label id="authLanguageLabel">🌍 Chwazi lang ou</label>
+    <select id="authLanguage" onchange="changeLanguage(this.value)"></select>
   </div>
-
-  <p id="message"></p>
 
 </div>
 
-<footer>
-  © 2026 KONEXA - Tout dwa rezève.
-</footer>
+<footer>© 2026 KONEXA</footer>
+</div>
+
+<!-- APLIKASYON AN -->
+
+<div id="app" class="hidden">
+
+  <div class="app-header">
+    <h2>KONEXA</h2>
+    <div>
+      <button class="header-icon" onclick="notifyUser()">🔔</button>
+      <button class="header-icon" onclick="openTab('camera')">📷</button>
+    </div>
+  </div>
+
+  <!-- REELS -->
+
+  <section class="page" id="reelsPage">
+    <div class="reels-screen">
+      <div class="play">▶️</div>
+      <h2 style="color:white">KONEXA REELS</h2>
+      <p id="reelsText">Dekouvri videyo moun atravè lemonn.</p>
+      <p id="reelsComing">Videyo yo ap parèt isit la.</p>
+
+      <div class="reels-actions">
+        <button onclick="featureNotice()">❤️</button>
+        <button onclick="featureNotice()">💬</button>
+        <button onclick="featureNotice()">↗️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISKISYON -->
+
+  <section class="page hidden" id="chatsPage">
+    <div class="section-card">
+      <h2 id="chatsTitle">Diskisyon</h2>
+      <div class="empty">
+        <div class="big">💬</div>
+        <p id="chatsEmpty">Diskisyon ou yo ap parèt isit la.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APEL -->
+
+  <section class="page hidden" id="callsPage">
+    <div class="section-card">
+      <h2 id="callsTitle">Apèl</h2>
+      <div class="empty">
+        <div class="big">📞</div>
+        <p id="callsEmpty">Istwa apèl ou yo ap parèt isit la.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAMERA -->
+
+  <section class="page hidden" id="cameraPage">
+    <div class="section-card">
+      <h2 id="cameraTitle">Kamera</h2>
+      <div class="empty">
+        <div class="big">📸</div>
+        <p id="cameraEmpty">Pataje foto ak videyo ak zanmi ou yo.</p>
+        <button class="main-btn" onclick="featureNotice()" id="cameraButton">
+          Louvri kamera
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PWOFIL -->
+
+  <section class="page hidden" id="profilePage">
+    <div class="section-card">
+      <h2 id="profileTitle">Pwofil mwen</h2>
+      <div class="avatar" id="avatar">K</div>
+
+      <div class="profile-info">
+        <h3 id="welcomeName">Itilizatè KONEXA</h3>
+        <p id="welcomeUsername"></p>
+        <p id="welcomeEmail"></p>
+      </div>
+
+      <div class="language-box">
+        <label id="languageLabel">🌍 Lang aplikasyon an</label>
+        <select id="profileLanguage" onchange="changeLanguage(this.value)"></select>
+      </div>
+
+      <button class="main-btn" onclick="logout()" id="logoutButton">
+        Dekonekte
+      </button>
+    </div>
+  </section>
+
+  <!-- NAVIGASYON ANBA -->
+
+  <nav class="bottom-nav">
+
+    <button class="nav-item active" id="navReels" onclick="openTab('reels')">
+      <span class="symbol">▶️</span>
+      <span data-key="reels">Reels</span>
+    </button>
+
+    <button class="nav-item" id="navChats" onclick="openTab('chats')">
+      <span class="symbol">💬</span>
+      <span data-key="chats">Diskisyon</span>
+    </button>
+
+    <button class="nav-item" id="navCalls" onclick="openTab('calls')">
+      <span class="symbol">📞</span>
+      <span data-key="calls">Apèl</span>
+    </button>
+
+    <button class="nav-item camera-button" id="navCamera" onclick="openTab('camera')">
+      <span class="symbol">📷</span>
+      <span data-key="camera">Kamera</span>
+    </button>
+
+    <button class="nav-item" id="navProfile" onclick="openTab('profile')">
+      <span class="symbol">👤</span>
+      <span data-key="profile">Pwofil</span>
+    </button>
+
+  </nav>
+
+</div>
 
 <script>
 
-// KONEXA - KONEKSYON SUPABASE
+// ====================================
+// SUPABASE
+// ====================================
 
 const SUPABASE_URL =
 "https://xrwnvmyekrwiftamacny.supabase.co";
@@ -259,59 +479,582 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_dY0HxSJA1N_hVMAKlVCn1Q_btquU9re";
 
-const supabaseClient =
-window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-function showMessage(text, success = false) {
-  const el = document.getElementById("message");
-  el.textContent = text;
-  el.style.color = success ? "green" : "red";
+// ====================================
+// LANG APLIKASYON AN
+// ====================================
+
+const languages = {
+  ht: "🇭🇹 Kreyòl ayisyen",
+  en: "🇺🇸 English",
+  fr: "🇫🇷 Français",
+  es: "🇪🇸 Español",
+  pt: "🇧🇷 Português",
+  de: "🇩🇪 Deutsch",
+  it: "🇮🇹 Italiano",
+  ar: "🇸🇦 العربية",
+  zh: "🇨🇳 中文",
+  ja: "🇯🇵 日本語",
+  ko: "🇰🇷 한국어",
+  hi: "🇮🇳 हिन्दी",
+  sw: "🇰🇪 Kiswahili",
+  tr: "🇹🇷 Türkçe",
+  ru: "🇷🇺 Русский"
+};
+
+const translations = {
+  ht: {
+    tagline:"Konekte ak tout moun, nenpòt kote.",
+    signup:"Kreye kont ou", login:"Byenveni sou KONEXA",
+    fullname:"Non konplè", username:"Non itilizatè",
+    phone:"Nimewo telefòn", email:"Adrès imel",
+    password:"Modpas (omwen 6 karaktè)",
+    register:"ENSKRI", connect:"KONEKTE",
+    toLogin:"Ou deja gen kont? Konekte",
+    toSignup:"Ou poko gen kont? Enskri",
+    reels:"Reels", chats:"Diskisyon", calls:"Apèl",
+    camera:"Kamera", profile:"Pwofil",
+    reelsText:"Dekouvri videyo moun atravè lemonn.",
+    reelsComing:"Videyo yo ap parèt isit la.",
+    chatsEmpty:"Diskisyon ou yo ap parèt isit la.",
+    callsEmpty:"Istwa apèl ou yo ap parèt isit la.",
+    cameraEmpty:"Pataje foto ak videyo ak zanmi ou yo.",
+    cameraButton:"Louvri kamera",
+    profileTitle:"Pwofil mwen",
+    language:"🌍 Lang aplikasyon an",
+    logout:"Dekonekte",
+    languageChoose:"🌍 Chwazi lang ou",
+    welcome:"Byenveni",
+    notice:"Fonksyon sa a poko disponib. N ap devlope li."
+  },
+
+  en: {
+    tagline:"Connect with everyone, everywhere.",
+    signup:"Create your account", login:"Welcome to KONEXA",
+    fullname:"Full name", username:"Username",
+    phone:"Phone number", email:"Email address",
+    password:"Password (at least 6 characters)",
+    register:"SIGN UP", connect:"LOG IN",
+    toLogin:"Already have an account? Log in",
+    toSignup:"Don't have an account? Sign up",
+    reels:"Reels", chats:"Chats", calls:"Calls",
+    camera:"Camera", profile:"Profile",
+    reelsText:"Discover videos from around the world.",
+    reelsComing:"Videos will appear here.",
+    chatsEmpty:"Your conversations will appear here.",
+    callsEmpty:"Your call history will appear here.",
+    cameraEmpty:"Share photos and videos with friends.",
+    cameraButton:"Open camera",
+    profileTitle:"My profile",
+    language:"🌍 App language",
+    logout:"Log out",
+    languageChoose:"🌍 Choose your language",
+    welcome:"Welcome",
+    notice:"This feature is not available yet. We are developing it."
+  },
+
+  fr: {
+    tagline:"Connectez-vous avec le monde entier.",
+    signup:"Créer un compte", login:"Bienvenue sur KONEXA",
+    fullname:"Nom complet", username:"Nom d'utilisateur",
+    phone:"Numéro de téléphone", email:"Adresse e-mail",
+    password:"Mot de passe (6 caractères minimum)",
+    register:"S'INSCRIRE", connect:"SE CONNECTER",
+    toLogin:"Déjà un compte ? Se connecter",
+    toSignup:"Pas encore de compte ? S'inscrire",
+    reels:"Reels", chats:"Discussions", calls:"Appels",
+    camera:"Caméra", profile:"Profil",
+    reelsText:"Découvrez des vidéos du monde entier.",
+    reelsComing:"Les vidéos apparaîtront ici.",
+    chatsEmpty:"Vos discussions apparaîtront ici.",
+    callsEmpty:"Votre historique d'appels apparaîtra ici.",
+    cameraEmpty:"Partagez des photos et vidéos.",
+    cameraButton:"Ouvrir la caméra",
+    profileTitle:"Mon profil",
+    language:"🌍 Langue de l'application",
+    logout:"Déconnexion",
+    languageChoose:"🌍 Choisissez votre langue",
+    welcome:"Bienvenue",
+    notice:"Cette fonction n'est pas encore disponible."
+  },
+
+  es: {
+    tagline:"Conéctate con todos, en cualquier lugar.",
+    signup:"Crear cuenta", login:"Bienvenido a KONEXA",
+    fullname:"Nombre completo", username:"Nombre de usuario",
+    phone:"Teléfono", email:"Correo electrónico",
+    password:"Contraseña (mínimo 6 caracteres)",
+    register:"REGISTRARSE", connect:"INICIAR SESIÓN",
+    toLogin:"¿Ya tienes una cuenta? Inicia sesión",
+    toSignup:"¿No tienes cuenta? Regístrate",
+    reels:"Reels", chats:"Chats", calls:"Llamadas",
+    camera:"Cámara", profile:"Perfil",
+    reelsText:"Descubre vídeos de todo el mundo.",
+    reelsComing:"Los vídeos aparecerán aquí.",
+    chatsEmpty:"Tus conversaciones aparecerán aquí.",
+    callsEmpty:"Tu historial de llamadas aparecerá aquí.",
+    cameraEmpty:"Comparte fotos y vídeos con tus amigos.",
+    cameraButton:"Abrir cámara",
+    profileTitle:"Mi perfil",
+    language:"🌍 Idioma de la aplicación",
+    logout:"Cerrar sesión",
+    languageChoose:"🌍 Elige tu idioma",
+    welcome:"Bienvenido",
+    notice:"Esta función todavía no está disponible."
+  },
+
+  pt: {
+    tagline:"Conecte-se com todos, em qualquer lugar.",
+    signup:"Criar conta", login:"Bem-vindo ao KONEXA",
+    fullname:"Nome completo", username:"Nome de usuário",
+    phone:"Telefone", email:"E-mail",
+    password:"Senha (mínimo 6 caracteres)",
+    register:"CADASTRAR", connect:"ENTRAR",
+    toLogin:"Já tem uma conta? Entrar",
+    toSignup:"Não tem conta? Cadastrar",
+    reels:"Reels", chats:"Conversas", calls:"Chamadas",
+    camera:"Câmera", profile:"Perfil",
+    reelsText:"Descubra vídeos do mundo inteiro.",
+    reelsComing:"Os vídeos aparecerão aqui.",
+    chatsEmpty:"Suas conversas aparecerão aqui.",
+    callsEmpty:"Seu histórico de chamadas aparecerá aqui.",
+    cameraEmpty:"Compartilhe fotos e vídeos.",
+    cameraButton:"Abrir câmera",
+    profileTitle:"Meu perfil",
+    language:"🌍 Idioma do aplicativo",
+    logout:"Sair",
+    languageChoose:"🌍 Escolha seu idioma",
+    welcome:"Bem-vindo",
+    notice:"Este recurso ainda não está disponível."
+  },
+
+  de: {
+    tagline:"Verbinde dich mit Menschen überall.",
+    signup:"Konto erstellen", login:"Willkommen bei KONEXA",
+    fullname:"Vollständiger Name", username:"Benutzername",
+    phone:"Telefonnummer", email:"E-Mail-Adresse",
+    password:"Passwort (mindestens 6 Zeichen)",
+    register:"REGISTRIEREN", connect:"ANMELDEN",
+    toLogin:"Schon ein Konto? Anmelden",
+    toSignup:"Noch kein Konto? Registrieren",
+    reels:"Reels", chats:"Chats", calls:"Anrufe",
+    camera:"Kamera", profile:"Profil",
+    reelsText:"Entdecke Videos aus aller Welt.",
+    reelsComing:"Videos erscheinen hier.",
+    chatsEmpty:"Deine Chats erscheinen hier.",
+    callsEmpty:"Dein Anrufverlauf erscheint hier.",
+    cameraEmpty:"Teile Fotos und Videos.",
+    cameraButton:"Kamera öffnen",
+    profileTitle:"Mein Profil",
+    language:"🌍 App-Sprache",
+    logout:"Abmelden",
+    languageChoose:"🌍 Sprache wählen",
+    welcome:"Willkommen",
+    notice:"Diese Funktion ist noch nicht verfügbar."
+  },
+
+  it: {
+    tagline:"Connettiti con tutti, ovunque.",
+    signup:"Crea account", login:"Benvenuto su KONEXA",
+    fullname:"Nome completo", username:"Nome utente",
+    phone:"Telefono", email:"Indirizzo email",
+    password:"Password (almeno 6 caratteri)",
+    register:"REGISTRATI", connect:"ACCEDI",
+    toLogin:"Hai già un account? Accedi",
+    toSignup:"Non hai un account? Registrati",
+    reels:"Reels", chats:"Chat", calls:"Chiamate",
+    camera:"Fotocamera", profile:"Profilo",
+    reelsText:"Scopri video da tutto il mondo.",
+    reelsComing:"I video appariranno qui.",
+    chatsEmpty:"Le tue chat appariranno qui.",
+    callsEmpty:"La cronologia delle chiamate apparirà qui.",
+    cameraEmpty:"Condividi foto e video.",
+    cameraButton:"Apri fotocamera",
+    profileTitle:"Il mio profilo",
+    language:"🌍 Lingua dell'app",
+    logout:"Esci",
+    languageChoose:"🌍 Scegli la tua lingua",
+    welcome:"Benvenuto",
+    notice:"Questa funzione non è ancora disponibile."
+  },
+
+  ar: {
+    tagline:"تواصل مع الجميع في كل مكان",
+    signup:"إنشاء حساب", login:"مرحباً بك في KONEXA",
+    fullname:"الاسم الكامل", username:"اسم المستخدم",
+    phone:"رقم الهاتف", email:"البريد الإلكتروني",
+    password:"كلمة المرور (6 أحرف على الأقل)",
+    register:"تسجيل", connect:"تسجيل الدخول",
+    toLogin:"لديك حساب؟ تسجيل الدخول",
+    toSignup:"ليس لديك حساب؟ إنشاء حساب",
+    reels:"ريلز", chats:"المحادثات", calls:"المكالمات",
+    camera:"الكاميرا", profile:"الملف الشخصي",
+    reelsText:"اكتشف مقاطع فيديو من جميع أنحاء العالم",
+    reelsComing:"ستظهر مقاطع الفيديو هنا",
+    chatsEmpty:"ستظهر محادثاتك هنا",
+    callsEmpty:"سيظهر سجل مكالماتك هنا",
+    cameraEmpty:"شارك الصور ومقاطع الفيديو",
+    cameraButton:"فتح الكاميرا",
+    profileTitle:"ملفي الشخصي",
+    language:"🌍 لغة التطبيق",
+    logout:"تسجيل الخروج",
+    languageChoose:"🌍 اختر لغتك",
+    welcome:"مرحباً",
+    notice:"هذه الميزة غير متاحة بعد"
+  },
+
+  zh: {
+    tagline:"随时随地与世界连接",
+    signup:"创建账户", login:"欢迎来到 KONEXA",
+    fullname:"姓名", username:"用户名",
+    phone:"电话号码", email:"电子邮件",
+    password:"密码（至少6个字符）",
+    register:"注册", connect:"登录",
+    toLogin:"已有账户？登录",
+    toSignup:"没有账户？注册",
+    reels:"短视频", chats:"聊天", calls:"通话",
+    camera:"相机", profile:"个人资料",
+    reelsText:"发现来自世界各地的视频",
+    reelsComing:"视频将在这里显示",
+    chatsEmpty:"你的聊天将在这里显示",
+    callsEmpty:"你的通话记录将在这里显示",
+    cameraEmpty:"与朋友分享照片和视频",
+    cameraButton:"打开相机",
+    profileTitle:"我的资料",
+    language:"🌍 应用语言",
+    logout:"退出登录",
+    languageChoose:"🌍 选择语言",
+    welcome:"欢迎",
+    notice:"此功能尚未开放"
+  },
+
+  ja: {
+    tagline:"世界中の人とつながろう",
+    signup:"アカウント作成", login:"KONEXAへようこそ",
+    fullname:"氏名", username:"ユーザー名",
+    phone:"電話番号", email:"メールアドレス",
+    password:"パスワード（6文字以上）",
+    register:"登録", connect:"ログイン",
+    toLogin:"アカウントをお持ちですか？ログイン",
+    toSignup:"アカウントをお持ちでないですか？登録",
+    reels:"リール", chats:"チャット", calls:"通話",
+    camera:"カメラ", profile:"プロフィール",
+    reelsText:"世界中の動画を発見しよう",
+    reelsComing:"動画はここに表示されます",
+    chatsEmpty:"チャットがここに表示されます",
+    callsEmpty:"通話履歴がここに表示されます",
+    cameraEmpty:"写真や動画を共有しよう",
+    cameraButton:"カメラを開く",
+    profileTitle:"プロフィール",
+    language:"🌍 アプリの言語",
+    logout:"ログアウト",
+    languageChoose:"🌍 言語を選択",
+    welcome:"ようこそ",
+    notice:"この機能はまだ利用できません"
+  },
+
+  ko: {
+    tagline:"전 세계 사람들과 연결하세요",
+    signup:"계정 만들기", login:"KONEXA에 오신 것을 환영합니다",
+    fullname:"이름", username:"사용자 이름",
+    phone:"전화번호", email:"이메일",
+    password:"비밀번호 (6자 이상)",
+    register:"가입하기", connect:"로그인",
+    toLogin:"계정이 있나요? 로그인",
+    toSignup:"계정이 없나요? 가입하기",
+    reels:"릴스", chats:"채팅", calls:"통화",
+    camera:"카메라", profile:"프로필",
+    reelsText:"전 세계의 동영상을 만나보세요",
+    reelsComing:"동영상이 여기에 표시됩니다",
+    chatsEmpty:"대화가 여기에 표시됩니다",
+    callsEmpty:"통화 기록이 여기에 표시됩니다",
+    cameraEmpty:"사진과 동영상을 공유하세요",
+    cameraButton:"카메라 열기",
+    profileTitle:"내 프로필",
+    language:"🌍 앱 언어",
+    logout:"로그아웃",
+    languageChoose:"🌍 언어 선택",
+    welcome:"환영합니다",
+    notice:"아직 사용할 수 없는 기능입니다"
+  },
+
+  hi: {
+    tagline:"दुनिया भर के लोगों से जुड़ें",
+    signup:"खाता बनाएं", login:"KONEXA में आपका स्वागत है",
+    fullname:"पूरा नाम", username:"उपयोगकर्ता नाम",
+    phone:"फ़ोन नंबर", email:"ईमेल",
+    password:"पासवर्ड (कम से कम 6 अक्षर)",
+    register:"साइन अप", connect:"लॉग इन",
+    toLogin:"पहले से खाता है? लॉग इन करें",
+    toSignup:"खाता नहीं है? साइन अप करें",
+    reels:"रील्स", chats:"चैट", calls:"कॉल",
+    camera:"कैमरा", profile:"प्रोफ़ाइल",
+    reelsText:"दुनिया भर के वीडियो देखें",
+    reelsComing:"वीडियो यहां दिखाई देंगे",
+    chatsEmpty:"आपकी बातचीत यहां दिखाई देगी",
+    callsEmpty:"आपका कॉल इतिहास यहां दिखाई देगा",
+    cameraEmpty:"दोस्तों के साथ फोटो और वीडियो साझा करें",
+    cameraButton:"कैमरा खोलें",
+    profileTitle:"मेरी प्रोफ़ाइल",
+    language:"🌍 ऐप की भाषा",
+    logout:"लॉग आउट",
+    languageChoose:"🌍 अपनी भाषा चुनें",
+    welcome:"स्वागत है",
+    notice:"यह सुविधा अभी उपलब्ध नहीं है"
+  },
+
+  sw: {
+    tagline:"Ungana na watu wote, popote duniani.",
+    signup:"Fungua akaunti", login:"Karibu KONEXA",
+    fullname:"Jina kamili", username:"Jina la mtumiaji",
+    phone:"Nambari ya simu", email:"Barua pepe",
+    password:"Nenosiri (angalau herufi 6)",
+    register:"JISAJILI", connect:"INGIA",
+    toLogin:"Una akaunti? Ingia",
+    toSignup:"Huna akaunti? Jisajili",
+    reels:"Reels", chats:"Mazungumzo", calls:"Simu",
+    camera:"Kamera", profile:"Wasifu",
+    reelsText:"Gundua video kutoka duniani kote.",
+    reelsComing:"Video zitaonekana hapa.",
+    chatsEmpty:"Mazungumzo yako yataonekana hapa.",
+    callsEmpty:"Historia ya simu itaonekana hapa.",
+    cameraEmpty:"Shiriki picha na video na marafiki.",
+    cameraButton:"Fungua kamera",
+    profileTitle:"Wasifu wangu",
+    language:"🌍 Lugha ya programu",
+    logout:"Toka",
+    languageChoose:"🌍 Chagua lugha yako",
+    welcome:"Karibu",
+    notice:"Kipengele hiki bado hakipatikani."
+  },
+
+  tr: {
+    tagline:"Dünyanın her yerinden insanlarla bağlantı kur.",
+    signup:"Hesap oluştur", login:"KONEXA'ya hoş geldin",
+    fullname:"Ad soyad", username:"Kullanıcı adı",
+    phone:"Telefon numarası", email:"E-posta",
+    password:"Şifre (en az 6 karakter)",
+    register:"KAYIT OL", connect:"GİRİŞ YAP",
+    toLogin:"Hesabın var mı? Giriş yap",
+    toSignup:"Hesabın yok mu? Kayıt ol",
+    reels:"Reels", chats:"Sohbetler", calls:"Aramalar",
+    camera:"Kamera", profile:"Profil",
+    reelsText:"Dünyanın her yerinden videolar keşfet.",
+    reelsComing:"Videolar burada görünecek.",
+    chatsEmpty:"Sohbetlerin burada görünecek.",
+    callsEmpty:"Arama geçmişin burada görünecek.",
+    cameraEmpty:"Arkadaşlarınla fotoğraf ve video paylaş.",
+    cameraButton:"Kamerayı aç",
+    profileTitle:"Profilim",
+    language:"🌍 Uygulama dili",
+    logout:"Çıkış yap",
+    languageChoose:"🌍 Dilini seç",
+    welcome:"Hoş geldin",
+    notice:"Bu özellik henüz kullanılamıyor."
+  },
+
+  ru: {
+    tagline:"Общайтесь со всем миром.",
+    signup:"Создать аккаунт", login:"Добро пожаловать в KONEXA",
+    fullname:"Полное имя", username:"Имя пользователя",
+    phone:"Номер телефона", email:"Электронная почта",
+    password:"Пароль (минимум 6 символов)",
+    register:"РЕГИСТРАЦИЯ", connect:"ВОЙТИ",
+    toLogin:"Уже есть аккаунт? Войти",
+    toSignup:"Нет аккаунта? Зарегистрироваться",
+    reels:"Reels", chats:"Чаты", calls:"Звонки",
+    camera:"Камера", profile:"Профиль",
+    reelsText:"Открывайте видео со всего мира.",
+    reelsComing:"Видео появятся здесь.",
+    chatsEmpty:"Ваши чаты появятся здесь.",
+    callsEmpty:"История звонков появится здесь.",
+    cameraEmpty:"Делитесь фотографиями и видео.",
+    cameraButton:"Открыть камеру",
+    profileTitle:"Мой профиль",
+    language:"🌍 Язык приложения",
+    logout:"Выйти",
+    languageChoose:"🌍 Выберите язык",
+    welcome:"Добро пожаловать",
+    notice:"Эта функция пока недоступна."
+  }
+};
+
+let currentLanguage = "ht";
+
+function fillLanguageSelects() {
+  const selects = [
+    document.getElementById("authLanguage"),
+    document.getElementById("profileLanguage")
+  ];
+
+  selects.forEach(select => {
+    if (!select) return;
+
+    select.innerHTML = "";
+
+    Object.entries(languages).forEach(([code, name]) => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+  });
+}
+
+function changeLanguage(code) {
+  if (!translations[code]) code = "ht";
+
+  currentLanguage = code;
+
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+
+  const t = translations[code];
+
+  document.getElementById("tagline").textContent = t.tagline;
+
+  document.getElementById("signupTitle").textContent = t.signup;
+  document.getElementById("loginTitle").textContent = t.login;
+
+  document.getElementById("fullname").placeholder = t.fullname;
+  document.getElementById("username").placeholder = t.username;
+  document.getElementById("phone").placeholder = t.phone;
+  document.getElementById("email").placeholder = t.email;
+  document.getElementById("password").placeholder = t.password;
+
+  document.getElementById("loginEmail").placeholder = t.email;
+  document.getElementById("loginPassword").placeholder = t.password;
+
+  document.getElementById("signupBtn").textContent = t.register;
+  document.getElementById("loginBtn").textContent = t.connect;
+
+  document.getElementById("toLogin").textContent = t.toLogin;
+  document.getElementById("toSignup").textContent = t.toSignup;
+
+  document.getElementById("reelsText").textContent = t.reelsText;
+  document.getElementById("reelsComing").textContent = t.reelsComing;
+
+  document.getElementById("chatsTitle").textContent = t.chats;
+  document.getElementById("callsTitle").textContent = t.calls;
+  document.getElementById("cameraTitle").textContent = t.camera;
+
+  document.getElementById("chatsEmpty").textContent = t.chatsEmpty;
+  document.getElementById("callsEmpty").textContent = t.callsEmpty;
+  document.getElementById("cameraEmpty").textContent = t.cameraEmpty;
+
+  document.getElementById("cameraButton").textContent = t.cameraButton;
+
+  document.getElementById("profileTitle").textContent = t.profileTitle;
+  document.getElementById("languageLabel").textContent = t.language;
+  document.getElementById("authLanguageLabel").textContent = t.languageChoose;
+  document.getElementById("logoutButton").textContent = t.logout;
+
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const key = el.dataset.key;
+    el.textContent = t[key] || translations.ht[key] || key;
+  });
+
+  document.getElementById("authLanguage").value = code;
+
+  const profileSelect = document.getElementById("profileLanguage");
+  if (profileSelect) profileSelect.value = code;
+
+  try {
+    localStorage.setItem("konexa_language", code);
+  } catch (e) {}
+}
+
+fillLanguageSelects();
+
+let savedLanguage = "ht";
+
+try {
+  savedLanguage = localStorage.getItem("konexa_language") || "";
+} catch (e) {}
+
+const browserLanguage =
+  (navigator.language || "ht").split("-")[0].toLowerCase();
+
+changeLanguage(
+  savedLanguage && translations[savedLanguage]
+    ? savedLanguage
+    : translations[browserLanguage]
+      ? browserLanguage
+      : "ht"
+);
+
+// ====================================
+// NAVIGASYON
+// ====================================
+
+function openTab(tab) {
+
+  const pages = [
+    "reels", "chats", "calls", "camera", "profile"
+  ];
+
+  pages.forEach(name => {
+    document.getElementById(name + "Page")
+      .classList.toggle("hidden", name !== tab);
+
+    document.getElementById(
+      "nav" + name.charAt(0).toUpperCase() + name.slice(1)
+    ).classList.toggle("active", name === tab);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById("authArea").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  openTab("reels");
 }
 
 function showSignup() {
   document.getElementById("signup").classList.remove("hidden");
   document.getElementById("login").classList.add("hidden");
-  document.getElementById("home").classList.add("hidden");
   showMessage("");
 }
 
 function showLogin() {
   document.getElementById("signup").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
-  document.getElementById("home").classList.add("hidden");
   showMessage("");
 }
 
-function showHome() {
-  document.getElementById("signup").classList.add("hidden");
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
-  showMessage("");
+function showMessage(message, success = false) {
+  const el = document.getElementById("message");
+  el.textContent = message;
+  el.style.color = success ? "green" : "red";
 }
 
+function featureNotice() {
+  alert(translations[currentLanguage].notice);
+}
+
+function notifyUser() {
+  alert(translations[currentLanguage].notice);
+}
+
+// ====================================
 // ENSKRIPSYON
+// ====================================
 
 async function register() {
 
   const btn = document.getElementById("signupBtn");
 
-  const fullname =
-    document.getElementById("fullname").value.trim();
-
-  const username =
-    document.getElementById("username").value.trim();
-
-  const phone =
-    document.getElementById("phone").value.trim();
-
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
+  const fullname = document.getElementById("fullname").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
   if (!fullname || !username || !email || !password) {
     return showMessage("Tanpri ranpli tout chan obligatwa yo.");
@@ -322,22 +1065,22 @@ async function register() {
   }
 
   btn.disabled = true;
-  btn.textContent = "Tanpri tann...";
+  btn.textContent = "...";
 
   try {
 
-    const { data, error } =
-      await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          data: {
-            full_name: fullname,
-            username: username,
-            phone: phone
-          }
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullname,
+          username,
+          phone,
+          language: currentLanguage
         }
-      });
+      }
+    });
 
     if (error) throw error;
 
@@ -354,36 +1097,34 @@ async function register() {
     showMessage(error.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "ENSKRI";
+    btn.textContent = translations[currentLanguage].register;
   }
 }
 
+// ====================================
 // KONEKSYON
+// ====================================
 
 async function login() {
 
   const btn = document.getElementById("loginBtn");
 
-  const email =
-    document.getElementById("loginEmail").value.trim();
-
-  const password =
-    document.getElementById("loginPassword").value;
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
   if (!email || !password) {
     return showMessage("Antre imel ou ak modpas ou.");
   }
 
   btn.disabled = true;
-  btn.textContent = "Koneksyon an ap fèt...";
+  btn.textContent = "...";
 
   try {
 
-    const { error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if (error) throw error;
 
@@ -393,49 +1134,64 @@ async function login() {
     showMessage(error.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "KONEKTE";
+    btn.textContent = translations[currentLanguage].connect;
   }
 }
 
-// CHAJMAN PWOFIL
+// ====================================
+// PWOFIL
+// ====================================
 
 async function loadProfile() {
 
-  const { data: { user } } =
+  const { data: { user }, error: userError } =
     await supabaseClient.auth.getUser();
 
-  if (!user) return showLogin();
+  if (userError || !user) {
+    showLogin();
+    return;
+  }
 
-  const { data: profile, error } =
-    await supabaseClient
-      .from("profiles")
-      .select("*")
-      .eq("id", user.id)
-      .maybeSingle();
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
 
   if (error) {
     showMessage("Pwoblèm pandan chajman pwofil la: " + error.message);
     return;
   }
 
-  if (!profile) {
-    showMessage("Nou pa jwenn pwofil ou a. Tanpri kontakte sipò.");
-    return;
-  }
+  const metadata = user.user_metadata || {};
 
-  document.getElementById("welcomeName").textContent =
-    profile.full_name || "Itilizatè KONEXA";
+  const fullname =
+    profile?.full_name || metadata.full_name || "Itilizatè KONEXA";
 
+  const username =
+    profile?.username || metadata.username || "";
+
+  document.getElementById("welcomeName").textContent = fullname;
   document.getElementById("welcomeUsername").textContent =
-    profile.username ? "@" + profile.username : "";
+    username ? "@" + username : "";
+
+  document.getElementById("welcomeEmail").textContent = user.email || "";
 
   document.getElementById("avatar").textContent =
-    (profile.full_name || "K").charAt(0).toUpperCase();
+    fullname.charAt(0).toUpperCase();
+
+  const userLanguage = profile?.language || metadata.language;
+
+  if (userLanguage && translations[userLanguage]) {
+    changeLanguage(userLanguage);
+  }
 
   showHome();
 }
 
+// ====================================
 // DEKONEKSYON
+// ====================================
 
 async function logout() {
 
@@ -448,10 +1204,15 @@ async function logout() {
   document.getElementById("loginEmail").value = "";
   document.getElementById("loginPassword").value = "";
 
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("authArea").classList.remove("hidden");
+
   showLogin();
 }
 
-// VERIFYE SI ITILIZATÈ A DEJA KONEKTE
+// ====================================
+// VERIFIKASYON SESYON
+// ====================================
 
 async function initializeApp() {
 
@@ -466,15 +1227,15 @@ async function initializeApp() {
 
 }
 
-supabaseClient.auth.onAuthStateChange(
-  (event, session) => {
+supabaseClient.auth.onAuthStateChange((event, session) => {
 
-    if (event === "SIGNED_OUT") {
-      showLogin();
-    }
-
+  if (event === "SIGNED_OUT") {
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("authArea").classList.remove("hidden");
+    showLogin();
   }
-);
+
+});
 
 initializeApp();
 
