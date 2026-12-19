@@ -186,6 +186,39 @@ input::placeholder,textarea::placeholder{color:#81958b!important}
 .reels-screen p{color:#a8bdb2!important}
 #message{color:#eafff4!important}
 
+
+
+/* KONEXA bottom navigation — clean, flat emerald dock */
+.bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  width:100%!important;max-width:none!important;margin:0!important;transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:space-around!important;
+  min-height:calc(64px + env(safe-area-inset-bottom))!important;
+  padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
+  gap:2px!important;border:0!important;border-top:1px solid rgba(0,214,143,.16)!important;
+  border-radius:0!important;background:rgba(5,10,8,.98)!important;
+  box-shadow:0 -8px 28px rgba(0,0,0,.28)!important;backdrop-filter:blur(20px)!important;
+  z-index:50!important;
+}
+.nav-item{
+  position:relative!important;flex:1!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;padding:4px 2px!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#82958b!important;font-size:10px!important;line-height:1.15!important;font-weight:600!important;
+  box-shadow:none!important;transition:color .18s ease,transform .18s ease!important;
+}
+.nav-item .symbol{height:23px!important;display:grid!important;place-items:center!important;
+  font-size:22px!important;line-height:1!important;color:inherit!important}
+.nav-item.active{color:#21e6a0!important;background:transparent!important;font-weight:800!important}
+.nav-item.active::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+  width:18px;height:3px;border-radius:8px;background:#21e6a0;
+  box-shadow:0 0 10px rgba(33,230,160,.35)}
+.nav-item:active{transform:scale(.94)!important}
+#app{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+#chatsPage{padding-bottom:150px!important}
+@media(min-width:700px){.bottom-nav{left:0!important;right:0!important;width:100%!important;border-radius:0!important}}
+
 </style>
 </head>
 <body>
