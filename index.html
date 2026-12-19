@@ -64,6 +64,33 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 .subnav-item.active{color:var(--blue);font-weight:bold}
 @media(min-width:600px){.discussion-subnav{margin:0 auto}}
 
+
+/* KONEXA signature interface: quieter controls, clearer spacing, distinctive blue dock */
+:root{--blue:#155eef;--light:#f4f7fc;--text:#14213d;--ink:#102b55;--cyan:#35c6e8}
+body{background:radial-gradient(ellipse at 50% -15%,#e4f0ff 0,transparent 48%),#f5f7fb;color:var(--text)}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.app-header{padding:13px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid #e8eef8;box-shadow:0 5px 24px #163b7009}
+.app-header h2{font-size:21px;letter-spacing:1.8px;font-weight:800;color:#123b79}
+.app-header .secondary{width:38px;height:38px;padding:0;border-radius:13px;background:#edf4ff;color:#155eef;font-size:16px}
+.page{padding:16px 15px}
+.section-card,.card,.post-card,.home-composer{border:1px solid #e8eef7;box-shadow:0 8px 28px rgba(25,55,100,.055);border-radius:20px}
+.main-btn{border-radius:13px;box-shadow:0 7px 16px #155eef24;letter-spacing:.2px}
+.secondary,.danger{border-radius:11px}
+/* Main navigation: compact floating surface, no oversized button blocks */
+.bottom-nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 7px 7px;min-height:62px;border:1px solid rgba(220,231,247,.9);border-radius:21px;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);box-shadow:0 10px 34px rgba(20,47,89,.14);gap:2px}
+.nav-item{min-width:0;flex:1;padding:4px 2px;border-radius:14px;gap:3px;color:#8996aa;font-size:10px;font-weight:600;transition:color .18s ease,background .18s ease}
+.nav-item .symbol{height:25px;display:grid;place-items:center;font-size:23px;line-height:1;color:inherit;font-weight:500}
+.nav-item.active{color:#155eef;background:#edf4ff;font-weight:800}
+.nav-item:active,.subnav-item:active{transform:scale(.96)}
+/* Discussion tabs: separate slim floating dock, balanced with the main navigation */
+#chatsPage{padding-bottom:150px!important}
+.discussion-subnav{left:18px;right:18px;bottom:calc(77px + env(safe-area-inset-bottom));width:auto;max-width:564px;padding:7px 8px;gap:3px;border:1px solid #e4ebf6;border-radius:17px;background:rgba(248,251,255,.97);backdrop-filter:blur(18px);box-shadow:0 7px 24px rgba(20,47,89,.10)}
+.subnav-item{min-width:0;flex:1;padding:6px 3px;border-radius:12px;gap:3px;color:#8996aa;font-size:10px;font-weight:600;white-space:nowrap}
+.subnav-item .symbol{height:22px;display:grid;place-items:center;font-size:19px;line-height:1;font-weight:500}
+.subnav-item.active{color:#155eef;background:#e8f1ff;font-weight:800}
+@media(min-width:600px){.bottom-nav{max-width:576px;margin:0 auto}.discussion-subnav{margin:0 auto}}
+@media(max-width:360px){.nav-item{font-size:9px}.nav-item .symbol{font-size:21px}.subnav-item{font-size:9px}.discussion-subnav{left:10px;right:10px}}
+
 </style>
 </head>
 <body>
@@ -101,10 +128,10 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
  </section>
  <section class="page hidden" id="chatsPage" style="padding-bottom:145px">
   <div class="discussion-subnav">
-   <button class="subnav-item active" id="subnavChats" onclick="openDiscussionTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
-   <button class="subnav-item" id="subnavStatus" onclick="openDiscussionTab('status')"><span class="symbol">⭕</span><span>Status</span></button>
-   <button class="subnav-item" id="subnavCalls" onclick="openDiscussionTab('calls')"><span class="symbol">📞</span><span>Apèl</span></button>
-   <button class="subnav-item" id="subnavSettings" onclick="openDiscussionTab('settings')"><span class="symbol">⚙️</span><span>Paramèt</span></button>
+   <button class="subnav-item active" id="subnavChats" onclick="openDiscussionTab('chats')"><span class="symbol">▤</span><span>Diskisyon</span></button>
+   <button class="subnav-item" id="subnavStatus" onclick="openDiscussionTab('status')"><span class="symbol">◉</span><span>Status</span></button>
+   <button class="subnav-item" id="subnavCalls" onclick="openDiscussionTab('calls')"><span class="symbol">⌕</span><span>Apèl</span></button>
+   <button class="subnav-item" id="subnavSettings" onclick="openDiscussionTab('settings')"><span class="symbol">⚙</span><span>Paramèt</span></button>
   </div>
   <div class="section-card" id="discussionContent"><h2>Diskisyon</h2><div class="empty"><div class="big">💬</div>Diskisyon ou yo ap parèt isit la.</div></div>
  </section>
@@ -171,11 +198,11 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 <h3 style="margin-top:18px">Abònman</h3><div id="adminSubscriptions">Ap chaje...</div>
 </div></section>
  <nav class="bottom-nav">
- <button class="nav-item active" id="navHome" onclick="openTab('home')"><span class="symbol">🏠</span><span>Akèy</span></button>
- <button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
- <button class="nav-item" id="navReels" onclick="openTab('reels')"><span class="symbol">▶️</span><span>Reels</span></button>
- <button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">🛍️</span><span>Shop</span></button>
- <button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">👤</span><span>Pwofil</span></button>
+ <button class="nav-item active" id="navHome" onclick="openTab('home')"><span class="symbol">⌂</span><span>Akèy</span></button>
+ <button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">▤</span><span>Diskisyon</span></button>
+ <button class="nav-item" id="navReels" onclick="openTab('reels')"><span class="symbol">▷</span><span>Reels</span></button>
+ <button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">◇</span><span>Shop</span></button>
+ <button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">○</span><span>Pwofil</span></button>
  </nav></div>
 
 <script>
@@ -191,7 +218,6 @@ es:{tagline:"Conéctate con todos, en cualquier lugar.",signup:"Crear cuenta",lo
 pt:{tagline:"Conecte-se com todos, em qualquer lugar.",signup:"Criar conta",login:"Bem-vindo ao KONEXA",fullname:"Nome completo",username:"Nome de usuário",phone:"Telefone",email:"E-mail",password:"Senha (mínimo 6 caracteres)",register:"CADASTRAR",connect:"ENTRAR",toLogin:"Já tem uma conta? Entrar",toSignup:"Não tem conta? Cadastrar",reels:"Reels",chats:"Conversas",calls:"Chamadas",shop:"Loja",profile:"Perfil",reelsText:"Descubra vídeos do mundo inteiro.",reelsComing:"Os vídeos aparecerão aqui.",chatsEmpty:"Suas conversas aparecerão aqui.",callsEmpty:"Seu histórico de chamadas aparecerá aqui.",profileTitle:"Meu perfil",logout:"Sair",languageChoose:"🌍 Escolha seu idioma",notice:"Este recurso ainda não está disponível.",save:"💾 Salvar meu perfil",bio:"Conte um pouco sobre você..."}
 };
 let currentLanguage="ht",currentProfile={},currentUser=null,isAdmin=false,products=[],categories=[],mySeller=null;
-let currentTab="home";
 function fillLanguageSelects(){["authLanguage","profileLanguage"].forEach(id=>{const s=document.getElementById(id);if(!s)return;s.innerHTML="";Object.entries(languages).forEach(([c,n])=>{let o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o)})})}
 function changeLanguage(code){if(!languages[code])code="ht";currentLanguage=code;const t=translations[code]||translations.ht;document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";
 const set=(id,v)=>{let e=document.getElementById(id);if(e&&v)e.textContent=v};
@@ -207,21 +233,13 @@ function featureNotice(){alert((translations[currentLanguage]||translations.ht).
 function notifyUser(){featureNotice()}
 function showSignup(){document.getElementById("signup").classList.remove("hidden");document.getElementById("login").classList.add("hidden");msg("message","")}
 function showLogin(){document.getElementById("signup").classList.add("hidden");document.getElementById("login").classList.remove("hidden");msg("message","")}
-async function openTab(tab,options={}){
+async function openTab(tab){
  if(tab==="admin"){
   const adminPage=document.getElementById("adminPage");
   if(adminPage)adminPage.classList.add("hidden");
   const allowed=await verifyAdminAccess();
   if(!allowed){alert("Aksè administratè pa otorize.");tab="profile"}
  }
-
- // Lè itilizatè a antre nan Diskisyon, mete yon antre nan istwa navigatè a.
- if(tab==="chats" && currentTab!=="chats" && !options.fromPop){
-  history.pushState({konexaDiscussion:true},"",location.pathname+location.search+"#diskisyon");
- }else if(tab!=="chats" && currentTab==="chats" && !options.fromPop){
-  history.replaceState(null,"",location.pathname+location.search);
- }
-
  const tabs=["home","reels","chats","shop","profile","admin"];
  tabs.forEach(n=>{
   let p=document.getElementById(n+"Page");
@@ -229,22 +247,11 @@ async function openTab(tab,options={}){
   let b=document.getElementById("nav"+n[0].toUpperCase()+n.slice(1));
   if(b)b.classList.toggle("active",n===tab);
  });
-
- // Kache meni prensipal la nèt pandan itilizatè a nan Diskisyon.
- const mainNav=document.querySelector(".bottom-nav");
- if(mainNav)mainNav.classList.toggle("hidden",tab==="chats");
-
- currentTab=tab;
  if(tab==="shop")await loadShop();
  if(tab==="admin")await loadAdminData(true);
  if(tab==="chats")openDiscussionTab("chats");
  window.scrollTo(0,0);
 }
-
-window.addEventListener("popstate",()=>{
- if(currentTab==="chats")openTab("home",{fromPop:true});
-});
-
 function openDiscussionTab(tab){
  const content=document.getElementById("discussionContent");
  const labels={chats:["Diskisyon","💬","Diskisyon ou yo ap parèt isit la."],status:["Status","⭕","Status zanmi ou yo ap parèt isit la."],calls:["Apèl","📞","Istwa apèl ou yo ap parèt isit la."],settings:["Paramèt","⚙️","Paramèt diskisyon ak apèl yo ap parèt isit la."]};
