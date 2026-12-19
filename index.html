@@ -187,37 +187,38 @@ input::placeholder,textarea::placeholder{color:#81958b!important}
 #message{color:#eafff4!important}
 
 
-
-/* KONEXA bottom navigation — clean, flat emerald dock */
+/* FINAL NAV REDESIGN — custom icon system and compact emerald active state */
 .bottom-nav{
-  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
-  width:100%!important;max-width:none!important;margin:0!important;transform:none!important;
-  display:flex!important;align-items:center!important;justify-content:space-around!important;
-  min-height:calc(64px + env(safe-area-inset-bottom))!important;
-  padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
-  gap:2px!important;border:0!important;border-top:1px solid rgba(0,214,143,.16)!important;
-  border-radius:0!important;background:rgba(5,10,8,.98)!important;
-  box-shadow:0 -8px 28px rgba(0,0,0,.28)!important;backdrop-filter:blur(20px)!important;
-  z-index:50!important;
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ width:100%!important;max-width:none!important;transform:none!important;margin:0!important;
+ display:flex!important;align-items:center!important;justify-content:space-around!important;
+ gap:4px!important;padding:9px 9px calc(9px + env(safe-area-inset-bottom))!important;
+ min-height:75px!important;height:auto!important;border:0!important;border-top:1px solid rgba(58,116,91,.13)!important;
+ border-radius:0!important;background:rgba(5,11,9,.985)!important;
+ box-shadow:0 -8px 28px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)!important;z-index:100!important;
 }
-.nav-item{
-  position:relative!important;flex:1!important;min-width:0!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  gap:4px!important;padding:4px 2px!important;margin:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  color:#82958b!important;font-size:10px!important;line-height:1.15!important;font-weight:600!important;
-  box-shadow:none!important;transition:color .18s ease,transform .18s ease!important;
+.bottom-nav .nav-item{
+ appearance:none!important;-webkit-appearance:none!important;position:relative!important;
+ flex:1 1 20%!important;min-width:0!important;max-width:110px!important;height:58px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:5px!important;padding:3px 1px!important;margin:0!important;border:0!important;border-radius:13px!important;
+ background:transparent!important;color:#84958d!important;font-size:10px!important;font-weight:650!important;
+ line-height:1!important;letter-spacing:.1px!important;box-shadow:none!important;
+ transition:color .18s ease,transform .18s ease!important;
 }
-.nav-item .symbol{height:23px!important;display:grid!important;place-items:center!important;
-  font-size:22px!important;line-height:1!important;color:inherit!important}
-.nav-item.active{color:#21e6a0!important;background:transparent!important;font-weight:800!important}
-.nav-item.active::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);
-  width:18px;height:3px;border-radius:8px;background:#21e6a0;
-  box-shadow:0 0 10px rgba(33,230,160,.35)}
-.nav-item:active{transform:scale(.94)!important}
-#app{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-#chatsPage{padding-bottom:150px!important}
-@media(min-width:700px){.bottom-nav{left:0!important;right:0!important;width:100%!important;border-radius:0!important}}
+.bottom-nav .nav-item .symbol{
+ width:34px!important;height:32px!important;display:grid!important;place-items:center!important;
+ border-radius:11px!important;background:transparent!important;color:inherit!important;
+ font-size:0!important;line-height:1!important;transition:background .18s ease,color .18s ease!important;
+}
+.bottom-nav .nav-item .symbol svg{width:23px!important;height:23px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.bottom-nav .nav-item.active{color:#20e6a0!important;background:transparent!important;font-weight:800!important}
+.bottom-nav .nav-item.active .symbol{background:linear-gradient(145deg,rgba(0,225,145,.22),rgba(0,137,91,.12))!important;color:#25e6a1!important;box-shadow:inset 0 0 0 1px rgba(37,230,161,.16)!important}
+.bottom-nav .nav-item:active{transform:scale(.94)!important}
+.bottom-nav .nav-item:focus-visible{outline:2px solid #25e6a1!important;outline-offset:2px!important}
+#app{padding-bottom:96px!important}
+@media(min-width:700px){.bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(680px,100%)!important;border:1px solid rgba(58,116,91,.13)!important;border-bottom:0!important;border-radius:18px 18px 0 0!important}}
+@media(max-width:360px){.bottom-nav{gap:0!important;padding-left:4px!important;padding-right:4px!important}.bottom-nav .nav-item{font-size:9px!important}.bottom-nav .nav-item .symbol{width:31px!important;height:30px!important}.bottom-nav .nav-item .symbol svg{width:21px!important;height:21px!important}}
 
 </style>
 </head>
@@ -325,12 +326,12 @@ input::placeholder,textarea::placeholder{color:#81958b!important}
 <h3 style="margin-top:18px">Peman an atant</h3><div id="adminPayments">Ap chaje...</div>
 <h3 style="margin-top:18px">Abònman</h3><div id="adminSubscriptions">Ap chaje...</div>
 </div></section>
- <nav class="bottom-nav">
- <button class="nav-item active" id="navHome" onclick="openTab('home')"><span class="symbol">⌂</span><span>Akèy</span></button>
- <button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">▤</span><span>Diskisyon</span></button>
- <button class="nav-item" id="navReels" onclick="openTab('reels')"><span class="symbol">▷</span><span>Reels</span></button>
- <button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">◇</span><span>Shop</span></button>
- <button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">○</span><span>Pwofil</span></button>
+ <nav class="bottom-nav" aria-label="Navigasyon prensipal">
+ <button class="nav-item active" id="navHome" onclick="openTab('home')"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Akèy</span></button>
+ <button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Diskisyon</span></button>
+ <button class="nav-item" id="navReels" onclick="openTab('reels')"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4z"/></svg></span><span>Reels</span></button>
+ <button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><span>Shop</span></button>
+ <button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Pwofil</span></button>
  </nav></div>
 
 <script>
