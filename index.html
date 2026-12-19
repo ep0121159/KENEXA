@@ -91,6 +91,58 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 @media(min-width:600px){.bottom-nav{max-width:576px;margin:0 auto}.discussion-subnav{margin:0 auto}}
 @media(max-width:360px){.nav-item{font-size:9px}.nav-item .symbol{font-size:21px}.subnav-item{font-size:9px}.discussion-subnav{left:10px;right:10px}}
 
+
+/* KONEXA — refined international social platform visual system */
+:root{--blue:#2563eb;--light:#f4f6f9;--text:#172033}
+*{-webkit-tap-highlight-color:transparent}
+body{background:#f4f6f9;color:#172033;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+#app{padding-bottom:82px}
+.app-header{height:62px;padding:0 18px;background:rgba(255,255,255,.98);border-bottom:1px solid #edf0f5;box-shadow:0 2px 10px #14233c08}
+.brand-lockup{display:flex;align-items:center;gap:9px}
+.brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#3478f6,#1746a2);color:#fff;font-size:19px;font-weight:900;box-shadow:0 4px 10px #2563eb30}
+.app-header h2{font-size:20px;letter-spacing:1.5px;font-weight:900;color:#183b76}
+.notification-btn{position:relative;width:38px;height:38px;border:1px solid #e8edf5;border-radius:50%;background:#f7f9fc;color:#31425e;font-size:20px}
+.notification-btn i{position:absolute;right:7px;top:7px;width:7px;height:7px;border:1.5px solid white;border-radius:50%;background:#ef4444}
+.page{max-width:680px;padding:19px 16px}
+#homePage>.section-card:first-child{background:transparent;border:0;box-shadow:none;padding:8px 2px 14px!important;margin-bottom:0}
+#homePage>.section-card:first-child h2{font-size:27px;letter-spacing:-.7px;color:#18243a;margin-bottom:5px}
+#homePage>.section-card:first-child .muted{font-size:13px;color:#7b8799}
+.home-composer{padding:13px 14px 10px;margin-bottom:17px;border:1px solid #e9edf3;border-radius:15px;background:#fff;box-shadow:0 3px 12px #192d4b09}
+.home-composer .composer-row{gap:11px}
+.home-composer .composer-avatar,.post-avatar{width:39px;height:39px;border-radius:50%;background:#e9f0ff;color:#225bd0;font-size:16px;font-weight:800}
+.home-composer button{background:#f4f6f9;border:1px solid #edf0f4;color:#788397;border-radius:24px;padding:11px 14px;font-size:13px}
+.feed-tabs{border-top:1px solid #f0f2f6;margin-top:12px;padding-top:9px;gap:5px}
+.feed-tabs button{background:transparent;color:#58677e;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:650}
+.feed-tabs button:first-child{color:#20a66b}
+.feed-tabs button:nth-child(2){color:#e45b67}
+.feed-tabs button:nth-child(3){color:#b98221}
+.post-card{margin:12px 0;border:1px solid #e9edf3;border-radius:15px;box-shadow:0 3px 14px #192d4b0b;background:#fff}
+.post-head{padding:13px 14px;gap:10px}
+.post-head b{font-size:13px;color:#202b3d}
+.post-head .muted{font-size:11px;color:#8993a3}
+.post-media-placeholder{min-height:210px;background:linear-gradient(140deg,#eaf1ff,#f4f7fd 55%,#e9f4fb);color:#71819a;padding:25px}
+.post-media-placeholder>div{max-width:290px}
+.post-media-placeholder>div>div:first-child{font-size:43px!important;filter:saturate(.85)}
+.post-media-placeholder b{font-size:15px;line-height:1.45}
+.post-actions{display:flex;justify-content:space-around;gap:0;padding:3px 7px;color:#65738a;font-size:12px;border-top:1px solid #f0f2f5}
+.post-actions span{padding:7px 4px}
+.bottom-nav{left:0;right:0;bottom:0;max-width:none;margin:0;border:0;border-top:1px solid #e9edf3;border-radius:0;background:rgba(255,255,255,.98);box-shadow:0 -3px 14px #14233c0d;padding:6px 5px calc(6px + env(safe-area-inset-bottom));min-height:61px;gap:0}
+.nav-item{border-radius:9px;padding:4px 2px;gap:3px;color:#8993a3;font-size:10px;font-weight:650}
+.nav-item .symbol{height:23px;font-size:21px}
+.nav-item.active{background:transparent;color:#245fd1;font-weight:850}
+.section-card,.card,.item{border-radius:14px;box-shadow:0 3px 14px #192d4b0b;border:1px solid #e9edf3}
+.main-btn{border-radius:10px;box-shadow:none;padding:12px}
+.secondary,.danger{border-radius:9px}
+input,select,textarea{border-radius:9px}
+.reels-screen,.shop-highlight{border-radius:14px}
+.discussion-subnav{border-radius:13px;background:#fff;box-shadow:0 4px 16px #14233c14}
+.subnav-item{border-radius:9px}
+@media(min-width:700px){
+ .bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,100%);border:1px solid #e9edf3;border-bottom:0;border-radius:15px 15px 0 0}
+ .app-header{padding-left:max(20px,calc((100% - 680px)/2));padding-right:max(20px,calc((100% - 680px)/2))}
+}
+@media(max-width:360px){.page{padding-left:12px;padding-right:12px}.feed-tabs button{font-size:11px;padding:7px 6px}}
+
 </style>
 </head>
 <body>
@@ -120,7 +172,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 </div>
 
 <div id="app" class="hidden">
-<div class="app-header"><h2>KONEXA</h2><button class="secondary" onclick="notifyUser()">🔔</button></div>
+<div class="app-header"><div class="brand-lockup"><span class="brand-mark">K</span><h2>KONEXA</h2></div><button class="notification-btn" aria-label="Notifikasyon" onclick="notifyUser()">♧<i></i></button></div>
  <section class="page" id="homePage">
   <div class="section-card" style="padding:15px"><h2 style="text-align:left;margin-bottom:8px">Akèy KONEXA</h2><p class="muted" style="margin-top:0">Dekouvri sa zanmi ou yo ap pataje.</p></div>
   <div class="home-composer"><div class="composer-row"><div class="composer-avatar" id="homeAvatar">K</div><button onclick="featureNotice()">Kisa ou ta renmen pataje jodi a?</button></div><div class="feed-tabs"><button onclick="featureNotice()">📷 Foto</button><button onclick="featureNotice()">▶️ Videyo</button><button onclick="featureNotice()">✍️ Piblikasyon</button></div></div>
