@@ -58,11 +58,11 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 .post-avatar{width:38px;height:38px;border-radius:50%;background:#e8f1ff;color:var(--blue);display:grid;place-items:center;font-weight:bold}
 .post-media-placeholder{min-height:190px;background:linear-gradient(135deg,#e8f1ff,#f7faff);display:grid;place-items:center;color:#7b8da8;text-align:center;padding:25px}
 .post-actions{display:flex;gap:18px;padding:12px;color:#52627a;font-size:13px}
-.discussion-subnav{position:sticky;top:56px;z-index:4;background:#fff;display:flex;justify-content:space-around;padding:9px 2px;box-shadow:0 2px 8px #0000000c;margin:-15px -15px 15px}
+.discussion-subnav{position:fixed;top:auto;bottom:calc(60px + env(safe-area-inset-bottom));left:0;right:0;max-width:600px;margin:0 auto;z-index:9;background:#fff;display:flex;justify-content:space-around;padding:9px 2px;box-shadow:0 -3px 12px #00000012;border-radius:14px 14px 0 0}
 .subnav-item{background:transparent;color:#8090a8;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;padding:5px 7px;flex:1}
 .subnav-item .symbol{font-size:20px}
 .subnav-item.active{color:var(--blue);font-weight:bold}
-@media(min-width:600px){.discussion-subnav{margin:-24px -24px 20px}}
+@media(min-width:600px){.discussion-subnav{margin:0 auto}}
 
 </style>
 </head>
@@ -99,7 +99,7 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
   <div class="home-composer"><div class="composer-row"><div class="composer-avatar" id="homeAvatar">K</div><button onclick="featureNotice()">Kisa ou ta renmen pataje jodi a?</button></div><div class="feed-tabs"><button onclick="featureNotice()">📷 Foto</button><button onclick="featureNotice()">▶️ Videyo</button><button onclick="featureNotice()">✍️ Piblikasyon</button></div></div>
   <div class="post-card"><div class="post-head"><div class="post-avatar">K</div><div><b>KONEXA</b><p class="muted" style="margin:2px 0 0">Byenveni sou nouvo Akèy la</p></div></div><div class="post-media-placeholder"><div><div style="font-size:38px">🌍</div><b>Piblikasyon foto ak videyo yo ap parèt isit la.</b><p class="muted">Fil piblikasyon an poko konekte ak baz done a.</p></div></div><div class="post-actions"><span>♡ Like</span><span>💬 Kòmante</span><span>↗ Pataje</span></div></div>
  </section>
- <section class="page hidden" id="chatsPage">
+ <section class="page hidden" id="chatsPage" style="padding-bottom:145px">
   <div class="discussion-subnav">
    <button class="subnav-item active" id="subnavChats" onclick="openDiscussionTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
    <button class="subnav-item" id="subnavStatus" onclick="openDiscussionTab('status')"><span class="symbol">⭕</span><span>Status</span></button>
