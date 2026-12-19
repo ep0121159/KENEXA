@@ -46,6 +46,24 @@ button{cursor:pointer;border:0}.main-btn{width:100%;padding:14px;background:var(
 label{display:block;font-weight:bold;margin:10px 0 4px}
 footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 @media(min-width:600px){.page{padding:24px}}
+
+.home-composer{background:#fff;border:1px solid #e3ebf7;border-radius:16px;padding:14px;margin-bottom:14px}
+.home-composer .composer-row{display:flex;align-items:center;gap:10px}
+.home-composer .composer-avatar{width:40px;height:40px;border-radius:50%;background:#e8f1ff;color:var(--blue);display:grid;place-items:center;font-weight:bold;flex:none}
+.home-composer button{background:#f1f5fb;color:#52627a;border-radius:22px;padding:12px;text-align:left;flex:1}
+.feed-tabs{display:flex;gap:8px;margin:12px 0;overflow:auto}
+.feed-tabs button{background:#e8f1ff;color:var(--blue);padding:9px 13px;border-radius:20px;white-space:nowrap}
+.post-card{background:#fff;border-radius:16px;box-shadow:0 3px 14px #0000000c;margin:12px 0;overflow:hidden}
+.post-head{display:flex;align-items:center;gap:10px;padding:13px}
+.post-avatar{width:38px;height:38px;border-radius:50%;background:#e8f1ff;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.post-media-placeholder{min-height:190px;background:linear-gradient(135deg,#e8f1ff,#f7faff);display:grid;place-items:center;color:#7b8da8;text-align:center;padding:25px}
+.post-actions{display:flex;gap:18px;padding:12px;color:#52627a;font-size:13px}
+.discussion-subnav{position:sticky;top:56px;z-index:4;background:#fff;display:flex;justify-content:space-around;padding:9px 2px;box-shadow:0 2px 8px #0000000c;margin:-15px -15px 15px}
+.subnav-item{background:transparent;color:#8090a8;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;padding:5px 7px;flex:1}
+.subnav-item .symbol{font-size:20px}
+.subnav-item.active{color:var(--blue);font-weight:bold}
+@media(min-width:600px){.discussion-subnav{margin:-24px -24px 20px}}
+
 </style>
 </head>
 <body>
@@ -76,9 +94,21 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 
 <div id="app" class="hidden">
 <div class="app-header"><h2>KONEXA</h2><button class="secondary" onclick="notifyUser()">🔔</button></div>
-<section class="page" id="reelsPage"><div class="reels-screen"><div class="play">▶️</div><h2 style="color:white">KONEXA REELS</h2><p>Dekouvri videyo moun atravè lemonn.</p><p>Videyo yo ap parèt isit la.</p><button class="secondary" onclick="featureNotice()">＋ Pibliye yon Reel</button></div></section>
-<section class="page hidden" id="chatsPage"><div class="section-card"><h2>Diskisyon</h2><div class="empty"><div class="big">💬</div>Diskisyon ou yo ap parèt isit la.</div></div></section>
-<section class="page hidden" id="callsPage"><div class="section-card"><h2>Apèl</h2><div class="empty"><div class="big">📞</div>Istwa apèl ou yo ap parèt isit la.</div></div></section>
+ <section class="page" id="homePage">
+  <div class="section-card" style="padding:15px"><h2 style="text-align:left;margin-bottom:8px">Akèy KONEXA</h2><p class="muted" style="margin-top:0">Dekouvri sa zanmi ou yo ap pataje.</p></div>
+  <div class="home-composer"><div class="composer-row"><div class="composer-avatar" id="homeAvatar">K</div><button onclick="featureNotice()">Kisa ou ta renmen pataje jodi a?</button></div><div class="feed-tabs"><button onclick="featureNotice()">📷 Foto</button><button onclick="featureNotice()">▶️ Videyo</button><button onclick="featureNotice()">✍️ Piblikasyon</button></div></div>
+  <div class="post-card"><div class="post-head"><div class="post-avatar">K</div><div><b>KONEXA</b><p class="muted" style="margin:2px 0 0">Byenveni sou nouvo Akèy la</p></div></div><div class="post-media-placeholder"><div><div style="font-size:38px">🌍</div><b>Piblikasyon foto ak videyo yo ap parèt isit la.</b><p class="muted">Fil piblikasyon an poko konekte ak baz done a.</p></div></div><div class="post-actions"><span>♡ Like</span><span>💬 Kòmante</span><span>↗ Pataje</span></div></div>
+ </section>
+ <section class="page hidden" id="chatsPage">
+  <div class="discussion-subnav">
+   <button class="subnav-item active" id="subnavChats" onclick="openDiscussionTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
+   <button class="subnav-item" id="subnavStatus" onclick="openDiscussionTab('status')"><span class="symbol">⭕</span><span>Status</span></button>
+   <button class="subnav-item" id="subnavCalls" onclick="openDiscussionTab('calls')"><span class="symbol">📞</span><span>Apèl</span></button>
+   <button class="subnav-item" id="subnavSettings" onclick="openDiscussionTab('settings')"><span class="symbol">⚙️</span><span>Paramèt</span></button>
+  </div>
+  <div class="section-card" id="discussionContent"><h2>Diskisyon</h2><div class="empty"><div class="big">💬</div>Diskisyon ou yo ap parèt isit la.</div></div>
+ </section>
+ <section class="page hidden" id="reelsPage"><div class="reels-screen"><div class="play">▶️</div><h2 style="color:white">KONEXA REELS</h2><p>Dekouvri videyo moun atravè lemonn.</p><p>Videyo Reels yo ap parèt isit la.</p><button class="secondary" onclick="featureNotice()">＋ Pibliye yon Reel</button></div></section>
 
 <section class="page hidden" id="shopPage">
 <div class="shop-highlight"><h2>🛍️ KONEXA SHOP</h2><p>Achte ak vann sou KONEXA.</p><p class="shop-price">Shop: 5 USD/mwa · Boost: 1.50 USD/mwa</p></div>
@@ -140,13 +170,13 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 <h3 style="margin-top:18px">Peman an atant</h3><div id="adminPayments">Ap chaje...</div>
 <h3 style="margin-top:18px">Abònman</h3><div id="adminSubscriptions">Ap chaje...</div>
 </div></section>
-<nav class="bottom-nav">
-<button class="nav-item active" id="navReels" onclick="openTab('reels')"><span class="symbol">▶️</span><span>Reels</span></button>
-<button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
-<button class="nav-item" id="navCalls" onclick="openTab('calls')"><span class="symbol">📞</span><span>Apèl</span></button>
-<button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">🛍️</span><span>Shop</span></button>
-<button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">👤</span><span>Pwofil</span></button>
-</nav></div>
+ <nav class="bottom-nav">
+ <button class="nav-item active" id="navHome" onclick="openTab('home')"><span class="symbol">🏠</span><span>Akèy</span></button>
+ <button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
+ <button class="nav-item" id="navReels" onclick="openTab('reels')"><span class="symbol">▶️</span><span>Reels</span></button>
+ <button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">🛍️</span><span>Shop</span></button>
+ <button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">👤</span><span>Pwofil</span></button>
+ </nav></div>
 
 <script>
 const SUPABASE_URL="https://xrwnvmyekrwiftamacny.supabase.co";
@@ -183,7 +213,7 @@ async function openTab(tab){
   const allowed=await verifyAdminAccess();
   if(!allowed){alert("Aksè administratè pa otorize.");tab="profile"}
  }
- const tabs=["reels","chats","calls","shop","profile","admin"];
+ const tabs=["home","reels","chats","shop","profile","admin"];
  tabs.forEach(n=>{
   let p=document.getElementById(n+"Page");
   if(p)p.classList.toggle("hidden",n!==tab);
@@ -192,16 +222,24 @@ async function openTab(tab){
  });
  if(tab==="shop")await loadShop();
  if(tab==="admin")await loadAdminData(true);
+ if(tab==="chats")openDiscussionTab("chats");
  window.scrollTo(0,0);
 }
-function showHome(){document.getElementById("authArea").classList.add("hidden");document.getElementById("app").classList.remove("hidden");openTab("reels")}
+function openDiscussionTab(tab){
+ const content=document.getElementById("discussionContent");
+ const labels={chats:["Diskisyon","💬","Diskisyon ou yo ap parèt isit la."],status:["Status","⭕","Status zanmi ou yo ap parèt isit la."],calls:["Apèl","📞","Istwa apèl ou yo ap parèt isit la."],settings:["Paramèt","⚙️","Paramèt diskisyon ak apèl yo ap parèt isit la."]};
+ const item=labels[tab]||labels.chats;
+ content.innerHTML="<h2>"+item[0]+"</h2><div class='empty'><div class='big'>"+item[1]+"</div>"+item[2]+"</div>";
+ ["Chats","Status","Calls","Settings"].forEach(n=>{const b=document.getElementById("subnav"+n);if(b)b.classList.toggle("active",n.toLowerCase()===tab);});
+}
+function showHome(){document.getElementById("authArea").classList.add("hidden");document.getElementById("app").classList.remove("hidden");openTab("home")}
 async function register(){let btn=document.getElementById("signupBtn"),full=fullname.value.trim(),user=username.value.trim(),tel=phone.value.trim(),mail=email.value.trim(),pass=password.value;if(!full||!user||!mail||!pass)return msg("message","Tanpri ranpli non, non itilizatè, imel ak modpas.");if(pass.length<6)return msg("message","Modpas la dwe gen omwen 6 karaktè.");btn.disabled=true;try{let {data,error}=await supabaseClient.auth.signUp({email:mail,password:pass,options:{data:{full_name:full,username:user,phone:tel,language:currentLanguage}}});if(error)throw error;if(data.session)await loadProfile();else msg("message","Kont ou kreye! Verifye imel ou pou konfime enskripsyon an.",true)}catch(e){msg("message",e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).register}}
 async function login(){let btn=document.getElementById("loginBtn"),mail=loginEmail.value.trim(),pass=loginPassword.value;if(!mail||!pass)return msg("message","Antre imel ou ak modpas ou.");btn.disabled=true;try{let {error}=await supabaseClient.auth.signInWithPassword({email:mail,password:pass});if(error)throw error;await loadProfile()}catch(e){msg("message",e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).connect}}
 function previewImage(inputId,previewId){document.getElementById(inputId).addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")||f.size>5*1024*1024){alert("Chwazi yon foto ki pa depase 5 MB.");e.target.value="";return}let p=document.getElementById(previewId);p.src=URL.createObjectURL(f);p.classList.remove("hidden")})}
 previewImage("avatarFile","avatarPreview");previewImage("coverFile","coverPreview");
 async function uploadProfileImage(file,type){if(!file||!currentUser)return null;let ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");let path=`${currentUser.id}/${type}-${Date.now()}.${ext}`;let {data,error}=await supabaseClient.storage.from("konexa-profiles").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return supabaseClient.storage.from("konexa-profiles").getPublicUrl(data.path).data.publicUrl}
 async function loadProfile(){let {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user){showLogin();return}currentUser=user;let {data:profile,error}=await supabaseClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error)throw error;currentProfile=profile||{};let m=user.user_metadata||{},full=currentProfile.full_name||m.full_name||"",uname=currentProfile.username||m.username||"",tel=currentProfile.phone||m.phone||"";
-welcomeName.textContent=full||"Itilizatè KONEXA";welcomeUsername.textContent=uname?"@"+uname:"";welcomeEmail.textContent=user.email||"";editFullname.value=full;editUsername.value=uname;editPhone.value=tel;editBio.value=currentProfile.bio||"";
+welcomeName.textContent=full||"Itilizatè KONEXA";welcomeUsername.textContent=uname?"@"+uname:"";welcomeEmail.textContent=user.email||"";let ha=document.getElementById("homeAvatar");if(ha)ha.textContent=(full||uname||"K").trim().charAt(0).toUpperCase();editFullname.value=full;editUsername.value=uname;editPhone.value=tel;editBio.value=currentProfile.bio||"";
 avatarPreview.src=currentProfile.avatar_url||"https://placehold.co/200x200/e5efff/1769e0?text=K";if(currentProfile.cover_url){coverPreview.src=currentProfile.cover_url;coverPreview.classList.remove("hidden")}else{coverPreview.removeAttribute("src");coverPreview.classList.add("hidden")}
 let lang=currentProfile.language||m.language;if(lang&&languages[lang])changeLanguage(lang);await verifyAdminAccess();await loadMySeller();showHome()}
 async function saveProfile(){if(!currentUser)return alert("Ou dwe konekte anvan.");let full=editFullname.value.trim(),uname=editUsername.value.trim(),tel=editPhone.value.trim(),bio=editBio.value.trim();if(!full||!uname)return msg("profileStatus","Non ak non itilizatè obligatwa.");let btn=document.querySelector("#profilePage .main-btn");btn.disabled=true;try{let av=currentProfile.avatar_url||null,cv=currentProfile.cover_url||null;let af=avatarFile.files[0],cf=coverFile.files[0];if(af)av=await uploadProfileImage(af,"avatar");if(cf)cv=await uploadProfileImage(cf,"cover");let payload={id:currentUser.id,full_name:full,username:uname,phone:tel,email:currentUser.email,bio,avatar_url:av,cover_url:cv,language:currentLanguage};let {data,error}=await supabaseClient.from("profiles").upsert(payload,{onConflict:"id"}).select().single();if(error)throw error;currentProfile=data;welcomeName.textContent=full;welcomeUsername.textContent="@"+uname;avatarFile.value="";coverFile.value="";msg("profileStatus","Pwofil ou anrejistre avèk siksè! 🎉",true)}catch(e){msg("profileStatus","Erè: "+e.message)}finally{btn.disabled=false}}
