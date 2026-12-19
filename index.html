@@ -176,7 +176,24 @@ function featureNotice(){alert((translations[currentLanguage]||translations.ht).
 function notifyUser(){featureNotice()}
 function showSignup(){document.getElementById("signup").classList.remove("hidden");document.getElementById("login").classList.add("hidden");msg("message","")}
 function showLogin(){document.getElementById("signup").classList.add("hidden");document.getElementById("login").classList.remove("hidden");msg("message","")}
-function openTab(tab){const tabs=["reels","chats","calls","shop","profile","admin"];tabs.forEach(n=>{let p=document.getElementById(n+"Page");if(p)p.classList.toggle("hidden",n!==tab);let b=document.getElementById("nav"+n[0].toUpperCase()+n.slice(1));if(b)b.classList.toggle("active",n===tab)});if(tab==="shop")loadShop();if(tab==="admin")loadAdminData();window.scrollTo(0,0)}
+async function openTab(tab){
+ if(tab==="admin"){
+  const adminPage=document.getElementById("adminPage");
+  if(adminPage)adminPage.classList.add("hidden");
+  const allowed=await verifyAdminAccess();
+  if(!allowed){alert("Aksè administratè pa otorize.");tab="profile"}
+ }
+ const tabs=["reels","chats","calls","shop","profile","admin"];
+ tabs.forEach(n=>{
+  let p=document.getElementById(n+"Page");
+  if(p)p.classList.toggle("hidden",n!==tab);
+  let b=document.getElementById("nav"+n[0].toUpperCase()+n.slice(1));
+  if(b)b.classList.toggle("active",n===tab);
+ });
+ if(tab==="shop")await loadShop();
+ if(tab==="admin")await loadAdminData(true);
+ window.scrollTo(0,0);
+}
 function showHome(){document.getElementById("authArea").classList.add("hidden");document.getElementById("app").classList.remove("hidden");openTab("reels")}
 async function register(){let btn=document.getElementById("signupBtn"),full=fullname.value.trim(),user=username.value.trim(),tel=phone.value.trim(),mail=email.value.trim(),pass=password.value;if(!full||!user||!mail||!pass)return msg("message","Tanpri ranpli non, non itilizatè, imel ak modpas.");if(pass.length<6)return msg("message","Modpas la dwe gen omwen 6 karaktè.");btn.disabled=true;try{let {data,error}=await supabaseClient.auth.signUp({email:mail,password:pass,options:{data:{full_name:full,username:user,phone:tel,language:currentLanguage}}});if(error)throw error;if(data.session)await loadProfile();else msg("message","Kont ou kreye! Verifye imel ou pou konfime enskripsyon an.",true)}catch(e){msg("message",e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).register}}
 async function login(){let btn=document.getElementById("loginBtn"),mail=loginEmail.value.trim(),pass=loginPassword.value;if(!mail||!pass)return msg("message","Antre imel ou ak modpas ou.");btn.disabled=true;try{let {error}=await supabaseClient.auth.signInWithPassword({email:mail,password:pass});if(error)throw error;await loadProfile()}catch(e){msg("message",e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).connect}}
@@ -186,9 +203,9 @@ async function uploadProfileImage(file,type){if(!file||!currentUser)return null;
 async function loadProfile(){let {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user){showLogin();return}currentUser=user;let {data:profile,error}=await supabaseClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error)throw error;currentProfile=profile||{};let m=user.user_metadata||{},full=currentProfile.full_name||m.full_name||"",uname=currentProfile.username||m.username||"",tel=currentProfile.phone||m.phone||"";
 welcomeName.textContent=full||"Itilizatè KONEXA";welcomeUsername.textContent=uname?"@"+uname:"";welcomeEmail.textContent=user.email||"";editFullname.value=full;editUsername.value=uname;editPhone.value=tel;editBio.value=currentProfile.bio||"";
 avatarPreview.src=currentProfile.avatar_url||"https://placehold.co/200x200/e5efff/1769e0?text=K";if(currentProfile.cover_url){coverPreview.src=currentProfile.cover_url;coverPreview.classList.remove("hidden")}else{coverPreview.removeAttribute("src");coverPreview.classList.add("hidden")}
-let lang=currentProfile.language||m.language;if(lang&&languages[lang])changeLanguage(lang);isAdmin=!!currentProfile.is_admin;adminOpenBtn.style.display=isAdmin?"block":"none";await loadMySeller();showHome()}
+let lang=currentProfile.language||m.language;if(lang&&languages[lang])changeLanguage(lang);await verifyAdminAccess();await loadMySeller();showHome()}
 async function saveProfile(){if(!currentUser)return alert("Ou dwe konekte anvan.");let full=editFullname.value.trim(),uname=editUsername.value.trim(),tel=editPhone.value.trim(),bio=editBio.value.trim();if(!full||!uname)return msg("profileStatus","Non ak non itilizatè obligatwa.");let btn=document.querySelector("#profilePage .main-btn");btn.disabled=true;try{let av=currentProfile.avatar_url||null,cv=currentProfile.cover_url||null;let af=avatarFile.files[0],cf=coverFile.files[0];if(af)av=await uploadProfileImage(af,"avatar");if(cf)cv=await uploadProfileImage(cf,"cover");let payload={id:currentUser.id,full_name:full,username:uname,phone:tel,email:currentUser.email,bio,avatar_url:av,cover_url:cv,language:currentLanguage};let {data,error}=await supabaseClient.from("profiles").upsert(payload,{onConflict:"id"}).select().single();if(error)throw error;currentProfile=data;welcomeName.textContent=full;welcomeUsername.textContent="@"+uname;avatarFile.value="";coverFile.value="";msg("profileStatus","Pwofil ou anrejistre avèk siksè! 🎉",true)}catch(e){msg("profileStatus","Erè: "+e.message)}finally{btn.disabled=false}}
-async function logout(){let {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;currentProfile={};isAdmin=false;document.getElementById("app").classList.add("hidden");document.getElementById("authArea").classList.remove("hidden");showLogin()}
+async function logout(){let {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;currentProfile={};isAdmin=false;document.getElementById("adminOpenBtn").style.display="none";document.getElementById("adminPage").classList.add("hidden");document.getElementById("app").classList.add("hidden");document.getElementById("authArea").classList.remove("hidden");showLogin()}
 
 /* SHOP */
 async function loadMySeller(){if(!currentUser)return;let {data,error}=await supabaseClient.from("shop_sellers").select("*").eq("user_id",currentUser.id).maybeSingle();if(error){console.warn("Seller:",error.message);return}mySeller=data||null;if(mySeller){sellerShopName.value=mySeller.shop_name||"";sellerDescription.value=mySeller.description||"";sellerPhone.value=mySeller.phone||"";msg("sellerStatus","Estati demann boutik la: "+(mySeller.status||"pending"),true)}}
@@ -201,9 +218,38 @@ function renderProducts(){let q=(shopSearch.value||"").toLowerCase(),cat=shopCat
 async function addProduct(){if(!mySeller||!["approved","active"].includes(mySeller.status))return msg("productStatus","Boutik ou dwe apwouve anvan ou ajoute pwodwi.");let name=productName.value.trim(),price=Number(productPrice.value),stock=Number(productStock.value);if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0)return msg("productStatus","Tanpri antre non, pri ak kantite stok ki valab.");try{let {error}=await supabaseClient.from("shop_products").insert({seller_id:mySeller.id,category_id:productCategory.value||null,name,description:productDescription.value.trim(),price,stock,image_url:productImage.value.trim()||null,status:"active"});if(error)throw error;productName.value=productDescription.value=productPrice.value=productStock.value=productImage.value="";msg("productStatus","Pwodwi a ajoute avèk siksè.",true);await loadShop()}catch(e){msg("productStatus","Erè: "+e.message)}}
 async function renderBoost(){let {data:subs,error}=await supabaseClient.from("shop_subscriptions").select("seller_id,boost_enabled,status,expires_at").eq("boost_enabled",true).eq("status","active");if(error){boostList.textContent="Boost pa disponib: "+error.message;return}let ids=(subs||[]).filter(s=>!s.expires_at||new Date(s.expires_at)>new Date()).map(s=>s.seller_id);let top=products.filter(p=>ids.includes(p.seller_id)&&p.status==="active").sort((a,b)=>Number(b.stock)-Number(a.stock)).slice(0,3);boostList.innerHTML=top.length?top.map((p,i)=>`<div class="item"><h3>TOP ${i+1} · ${escapeHtml(p.name)}</h3><p>Stok: ${p.stock} · ${Number(p.price).toFixed(2)} USD</p></div>`).join(""):'<div class="empty">Pa gen pwodwi Boost aktif pou kounye a.</div>'}
 
-/* ADMIN */
-async function loadAdminData(){if(!isAdmin){alert("Aksè administratè pa otorize.");openTab("profile");return}
-let [s,p,u]=await Promise.all([
+/* ADMIN
+   Verifikasyon otorite a fèt sou sèvè a atravè public.is_shop_admin().
+   Pa sèvi ak profiles.is_admin kòm prèv dwa administratè.
+*/
+async function verifyAdminAccess(){
+ isAdmin=false;
+ const button=document.getElementById("adminOpenBtn");
+ if(button)button.style.display="none";
+ if(!currentUser)return false;
+ try{
+  const {data,error}=await supabaseClient.rpc("is_shop_admin");
+  if(error)throw error;
+  isAdmin=data===true;
+ }catch(e){
+  console.error("Verifikasyon administratè echwe:",e.message);
+  isAdmin=false;
+ }
+ if(button)button.style.display=isAdmin?"block":"none";
+ return isAdmin;
+}
+async function loadAdminData(alreadyVerified=false){
+ const allowed=alreadyVerified?isAdmin:await verifyAdminAccess();
+ if(!allowed){
+  isAdmin=false;
+  const button=document.getElementById("adminOpenBtn");
+  if(button)button.style.display="none";
+  document.getElementById("adminPage").classList.add("hidden");
+  alert("Aksè administratè pa otorize.");
+  if(currentUser)await openTab("profile");
+  return;
+ }
+ let [s,p,u]=await Promise.all([
 supabaseClient.from("shop_sellers").select("*").order("created_at",{ascending:false}),
 supabaseClient.from("shop_payments").select("*").eq("status","pending").order("created_at",{ascending:false}),
 supabaseClient.from("shop_subscriptions").select("*").order("created_at",{ascending:false})
@@ -212,9 +258,9 @@ adminSellers.innerHTML=s.error?"Erè: "+escapeHtml(s.error.message):(s.data||[])
 adminPayments.innerHTML=p.error?"Erè: "+escapeHtml(p.error.message):(p.data||[]).length?p.data.map(x=>`<div class="item"><h3>${Number(x.amount).toFixed(2)} ${escapeHtml(x.currency)}</h3><p>Metòd: ${escapeHtml(x.payment_method)} · Referans: ${escapeHtml(x.transaction_reference)}</p><p>Vandè ID: ${escapeHtml(x.seller_id)} · Peman ID: ${escapeHtml(x.id)}</p><button class="secondary" onclick="approvePayment('${x.id}','${x.subscription_id}')">Konfime peman</button> <button class="danger" onclick="failPayment('${x.id}')">Make echwe</button></div>`).join(""):'Pa gen peman an atant.';
 adminSubscriptions.innerHTML=u.error?"Erè: "+escapeHtml(u.error.message):(u.data||[]).length?u.data.map(x=>`<div class="item"><p>Abònman: ${escapeHtml(x.id)}</p><p>Vandè: ${escapeHtml(x.seller_id)} · ${Number(x.total_amount).toFixed(2)} USD · Boost: ${x.boost_enabled?"Wi":"Non"}</p><p>Estati: <b>${escapeHtml(x.status)}</b></p></div>`).join(""):'Pa gen abònman.';
 }
-async function setSellerStatus(id,status){if(!isAdmin)return;let {error}=await supabaseClient.from("shop_sellers").update({status}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
-async function approvePayment(paymentId,subscriptionId){if(!isAdmin)return;if(!confirm("Èske ou verifye peman sa a toutbon?"))return;try{let now=new Date().toISOString();let {error:pe}=await supabaseClient.from("shop_payments").update({status:"paid",paid_at:now}).eq("id",paymentId);if(pe)throw pe;let {error:se}=await supabaseClient.from("shop_subscriptions").update({status:"active",starts_at:now,expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString()}).eq("id",subscriptionId);if(se)throw se;alert("Peman konfime; abònman aktive.");loadAdminData()}catch(e){alert("Erè: "+e.message)}}
-async function failPayment(id){if(!isAdmin)return;let {error}=await supabaseClient.from("shop_payments").update({status:"failed"}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
+async function setSellerStatus(id,status){if(!(await verifyAdminAccess()))return alert("Aksè administratè pa otorize.");let {error}=await supabaseClient.from("shop_sellers").update({status}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
+async function approvePayment(paymentId,subscriptionId){if(!(await verifyAdminAccess()))return alert("Aksè administratè pa otorize.");if(!confirm("Èske ou verifye peman sa a toutbon?"))return;try{let now=new Date().toISOString();let {error:pe}=await supabaseClient.from("shop_payments").update({status:"paid",paid_at:now}).eq("id",paymentId);if(pe)throw pe;let {error:se}=await supabaseClient.from("shop_subscriptions").update({status:"active",starts_at:now,expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString()}).eq("id",subscriptionId);if(se)throw se;alert("Peman konfime; abònman aktive.");loadAdminData()}catch(e){alert("Erè: "+e.message)}}
+async function failPayment(id){if(!(await verifyAdminAccess()))return alert("Aksè administratè pa otorize.");let {error}=await supabaseClient.from("shop_payments").update({status:"failed"}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
 async function initializeApp(){let {data:{session}}=await supabaseClient.auth.getSession();if(session)await loadProfile();else showSignup()}
 supabaseClient.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){document.getElementById("app").classList.add("hidden");document.getElementById("authArea").classList.remove("hidden");showLogin()}});
 initializeApp();
