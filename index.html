@@ -191,6 +191,7 @@ es:{tagline:"Conéctate con todos, en cualquier lugar.",signup:"Crear cuenta",lo
 pt:{tagline:"Conecte-se com todos, em qualquer lugar.",signup:"Criar conta",login:"Bem-vindo ao KONEXA",fullname:"Nome completo",username:"Nome de usuário",phone:"Telefone",email:"E-mail",password:"Senha (mínimo 6 caracteres)",register:"CADASTRAR",connect:"ENTRAR",toLogin:"Já tem uma conta? Entrar",toSignup:"Não tem conta? Cadastrar",reels:"Reels",chats:"Conversas",calls:"Chamadas",shop:"Loja",profile:"Perfil",reelsText:"Descubra vídeos do mundo inteiro.",reelsComing:"Os vídeos aparecerão aqui.",chatsEmpty:"Suas conversas aparecerão aqui.",callsEmpty:"Seu histórico de chamadas aparecerá aqui.",profileTitle:"Meu perfil",logout:"Sair",languageChoose:"🌍 Escolha seu idioma",notice:"Este recurso ainda não está disponível.",save:"💾 Salvar meu perfil",bio:"Conte um pouco sobre você..."}
 };
 let currentLanguage="ht",currentProfile={},currentUser=null,isAdmin=false,products=[],categories=[],mySeller=null;
+let currentTab="home";
 function fillLanguageSelects(){["authLanguage","profileLanguage"].forEach(id=>{const s=document.getElementById(id);if(!s)return;s.innerHTML="";Object.entries(languages).forEach(([c,n])=>{let o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o)})})}
 function changeLanguage(code){if(!languages[code])code="ht";currentLanguage=code;const t=translations[code]||translations.ht;document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";
 const set=(id,v)=>{let e=document.getElementById(id);if(e&&v)e.textContent=v};
@@ -206,13 +207,21 @@ function featureNotice(){alert((translations[currentLanguage]||translations.ht).
 function notifyUser(){featureNotice()}
 function showSignup(){document.getElementById("signup").classList.remove("hidden");document.getElementById("login").classList.add("hidden");msg("message","")}
 function showLogin(){document.getElementById("signup").classList.add("hidden");document.getElementById("login").classList.remove("hidden");msg("message","")}
-async function openTab(tab){
+async function openTab(tab,options={}){
  if(tab==="admin"){
   const adminPage=document.getElementById("adminPage");
   if(adminPage)adminPage.classList.add("hidden");
   const allowed=await verifyAdminAccess();
   if(!allowed){alert("Aksè administratè pa otorize.");tab="profile"}
  }
+
+ // Lè itilizatè a antre nan Diskisyon, mete yon antre nan istwa navigatè a.
+ if(tab==="chats" && currentTab!=="chats" && !options.fromPop){
+  history.pushState({konexaDiscussion:true},"",location.pathname+location.search+"#diskisyon");
+ }else if(tab!=="chats" && currentTab==="chats" && !options.fromPop){
+  history.replaceState(null,"",location.pathname+location.search);
+ }
+
  const tabs=["home","reels","chats","shop","profile","admin"];
  tabs.forEach(n=>{
   let p=document.getElementById(n+"Page");
@@ -220,11 +229,22 @@ async function openTab(tab){
   let b=document.getElementById("nav"+n[0].toUpperCase()+n.slice(1));
   if(b)b.classList.toggle("active",n===tab);
  });
+
+ // Kache meni prensipal la nèt pandan itilizatè a nan Diskisyon.
+ const mainNav=document.querySelector(".bottom-nav");
+ if(mainNav)mainNav.classList.toggle("hidden",tab==="chats");
+
+ currentTab=tab;
  if(tab==="shop")await loadShop();
  if(tab==="admin")await loadAdminData(true);
  if(tab==="chats")openDiscussionTab("chats");
  window.scrollTo(0,0);
 }
+
+window.addEventListener("popstate",()=>{
+ if(currentTab==="chats")openTab("home",{fromPop:true});
+});
+
 function openDiscussionTab(tab){
  const content=document.getElementById("discussionContent");
  const labels={chats:["Diskisyon","💬","Diskisyon ou yo ap parèt isit la."],status:["Status","⭕","Status zanmi ou yo ap parèt isit la."],calls:["Apèl","📞","Istwa apèl ou yo ap parèt isit la."],settings:["Paramèt","⚙️","Paramèt diskisyon ak apèl yo ap parèt isit la."]};
