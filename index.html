@@ -2,54 +2,50 @@
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KONEXA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 :root{--blue:#1769e0;--light:#f3f7ff;--white:#fff;--text:#172554}
 body{background:var(--light);color:var(--text);min-height:100vh}
-.hidden{display:none!important}
-header{background:var(--blue);color:white;padding:15px;text-align:center}
-.logo{width:48px;height:48px;background:white;color:var(--blue);border-radius:15px;display:grid;place-items:center;font-size:28px;font-weight:bold;margin: auto auto 6px}
-header h1{font-size:25px;letter-spacing:2px}
-.container{max-width:430px;margin:20px auto;padding:15px}
-.card,.section-card{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #00000010}
-h2{color:var(--blue);text-align:center;margin-bottom:18px}
-input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #d5e1f5;border-radius:10px;font-size:15px;background:white}
-button{cursor:pointer;border:0}
-.main-btn{width:100%;padding:14px;background:var(--blue);color:white;border-radius:10px;font-weight:bold;margin-top:12px}
-.main-btn:disabled{opacity:.6}
-.switch{text-align:center;color:var(--blue);margin-top:18px;cursor:pointer}
+.hidden{display:none!important}header{background:var(--blue);color:#fff;padding:15px;text-align:center}
+.logo{width:48px;height:48px;background:#fff;color:var(--blue);border-radius:15px;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:0 auto 6px}
+header h1{font-size:25px;letter-spacing:2px}.container{max-width:480px;margin:20px auto;padding:15px}
+.card,.section-card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 5px 20px #00000010;margin-bottom:15px}
+h2{color:var(--blue);text-align:center;margin-bottom:16px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #d5e1f5;border-radius:10px;font-size:15px;background:#fff;color:#172554}
+button{cursor:pointer;border:0}.main-btn{width:100%;padding:14px;background:var(--blue);color:#fff;border-radius:10px;font-weight:bold;margin-top:10px}
+.main-btn:disabled{opacity:.6}.secondary{background:#e8f1ff;color:var(--blue);padding:10px;border-radius:9px;font-weight:bold}
+.danger{background:#fee2e2;color:#b91c1c;padding:10px;border-radius:9px;font-weight:bold}
+.switch{text-align:center;color:var(--blue);margin-top:17px;cursor:pointer}
 #message{text-align:center;margin:14px 0;overflow-wrap:anywhere}
-.app-header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0000000c}
-.app-header h2{margin:0;font-size:23px}
-.header-icon{font-size:23px;background:none;padding:5px}
-#app{min-height:100vh;padding-bottom:85px}
-.page{max-width:550px;margin:auto;padding:15px}
-.reels-screen{background:#101827;color:white;min-height:65vh;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;padding:25px}
+.app-header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0000000c}
+.app-header h2{margin:0;font-size:23px}#app{min-height:100vh;padding-bottom:85px}
+.page{max-width:600px;margin:auto;padding:15px}
+.reels-screen{background:#101827;color:#fff;min-height:65vh;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;padding:25px}
 .reels-screen .play{font-size:65px}.reels-screen p{color:#cbd5e1}
-.reels-actions{display:flex;gap:25px;margin-top:20px;font-size:23px}
-.reels-actions button{background:transparent;color:white;font-size:22px}
-.section-card{padding:22px;margin-bottom:15px;border-radius:16px}
-.section-card h2{text-align:left}
-.empty{text-align:center;padding:35px 10px;color:#718096}
-.empty .big{font-size:50px;margin-bottom:15px}
-.profile-info{text-align:center;line-height:2;margin-top:10px}
-.language-box{margin-top:20px}
-.language-box label,.profile-form label{display:block;font-weight:bold;margin:12px 0 4px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000012;z-index:10}
+.empty{text-align:center;padding:25px 10px;color:#718096}.empty .big{font-size:45px;margin-bottom:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000012;z-index:10}
 .nav-item{flex:1;background:transparent;color:#8090a8;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;padding:5px 0}
-.nav-item .symbol{font-size:23px}.nav-item.active{color:var(--blue);font-weight:bold}
-.shop-highlight{background:linear-gradient(135deg,#1769e0,#4f91f2);color:#fff;border-radius:16px;padding:18px;margin-bottom:15px}.shop-highlight h2{color:#fff;text-align:left;margin:0 0 8px}.shop-price{font-size:13px;opacity:.95}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.shop-tile{background:#f3f7ff;border:1px solid #dce8fb;border-radius:12px;padding:14px;text-align:center}.shop-tile strong{display:block;margin:6px 0;color:#1769e0}.shop-note{font-size:13px;color:#64748b;line-height:1.5;margin-top:10px}.shop-field-label{display:block;font-weight:bold;margin:12px 0 4px}.shop-tag{display:inline-block;background:#e8f1ff;color:#1769e0;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
-.cover-photo{width:100%;height:160px;background:linear-gradient(135deg,#1769e0,#8bbaff);border-radius:14px;overflow:hidden;margin-bottom:-45px}
+.nav-item .symbol{font-size:22px}.nav-item.active{color:var(--blue);font-weight:bold}
+.shop-highlight{background:linear-gradient(135deg,#1769e0,#4f91f2);color:#fff;border-radius:16px;padding:18px;margin-bottom:15px}
+.shop-highlight h2{color:#fff;text-align:left;margin:0 0 8px}.shop-price{font-size:13px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.shop-tile{background:#f3f7ff;border:1px solid #dce8fb;border-radius:12px;padding:14px;text-align:center}
+.shop-tile strong{display:block;margin:6px 0;color:#1769e0}.muted{font-size:13px;color:#64748b;line-height:1.5;margin-top:8px}
+.item{border:1px solid #e1eafa;border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.item h3{font-size:16px;margin-bottom:5px}.item p{font-size:13px;color:#64748b;margin:4px 0}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.item-actions button{padding:9px 11px;border-radius:8px}.status{font-weight:bold;color:#1769e0}
+.profile-info{text-align:center;line-height:1.8;margin:12px 0}
+.cover-photo{width:100%;height:140px;background:linear-gradient(135deg,#1769e0,#8bbaff);border-radius:14px;overflow:hidden}
 .cover-photo img{width:100%;height:100%;object-fit:cover}
-.profile-avatar{width:100px;height:100px;border-radius:50%;border:4px solid white;object-fit:cover;background:#e5efff;display:block;margin:0 auto 12px}
-.photo-label{display:block;text-align:center;color:var(--blue);font-weight:bold;margin:10px 0;cursor:pointer}
-.profile-form{margin-top:22px}.profile-form textarea{min-height:90px;resize:vertical}
-.profile-status{text-align:center;margin-top:12px;overflow-wrap:anywhere}
-@media(min-width:600px){.page{padding:25px}}
+.profile-avatar{width:95px;height:95px;border-radius:50%;border:4px solid white;object-fit:cover;background:#e5efff;display:block;margin:-45px auto 10px;position:relative}
+.photo-label{display:block;text-align:center;color:var(--blue);font-weight:bold;margin:10px;cursor:pointer}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
+@media(min-width:600px){.page{padding:24px}}
 </style>
 </head>
 <body>
@@ -57,133 +53,169 @@ footer{text-align:center;color:#8291aa;font-size:12px;padding:20px}
 <header><div class="logo">K</div><h1>KONEXA</h1><p id="tagline">Konekte ak tout moun, nenpòt kote.</p></header>
 <div class="container">
 <div class="card" id="signup">
-<h2 id="signupTitle">Kreye kont ou</h2>
+<h2>Kreye kont ou</h2>
 <input id="fullname" placeholder="Non konplè">
 <input id="username" placeholder="Non itilizatè">
 <input id="phone" type="tel" placeholder="Nimewo telefòn">
 <input id="email" type="email" placeholder="Adrès imel">
 <input id="password" type="password" placeholder="Modpas (omwen 6 karaktè)">
 <button class="main-btn" id="signupBtn" onclick="register()">ENSKRI</button>
-<p class="switch" id="toLogin" onclick="showLogin()">Ou deja gen kont? Konekte</p>
+<p class="switch" onclick="showLogin()">Ou deja gen kont? Konekte</p>
 </div>
 <div class="card hidden" id="login">
-<h2 id="loginTitle">Byenveni sou KONEXA</h2>
+<h2>Byenveni sou KONEXA</h2>
 <input id="loginEmail" type="email" placeholder="Adrès imel">
 <input id="loginPassword" type="password" placeholder="Modpas">
 <button class="main-btn" id="loginBtn" onclick="login()">KONEKTE</button>
-<p class="switch" id="toSignup" onclick="showSignup()">Ou poko gen kont? Enskri</p>
+<p class="switch" onclick="showSignup()">Ou poko gen kont? Enskri</p>
 </div>
 <div id="message"></div>
-<div class="language-box"><label id="authLanguageLabel">🌍 Chwazi lang ou</label><select id="authLanguage" onchange="changeLanguage(this.value)"></select></div>
+<label>🌍 Chwazi lang ou</label><select id="authLanguage" onchange="changeLanguage(this.value)"></select>
 </div><footer>© 2026 KONEXA</footer>
 </div>
 
 <div id="app" class="hidden">
-<div class="app-header"><h2>KONEXA</h2><div><button class="header-icon" onclick="notifyUser()">🔔</button></div></div>
-<section class="page" id="reelsPage"><div class="reels-screen"><div class="play">▶️</div><h2 style="color:white">KONEXA REELS</h2><p id="reelsText">Dekouvri videyo moun atravè lemonn.</p><p id="reelsComing">Videyo yo ap parèt isit la.</p><div class="reels-actions"><button onclick="featureNotice()">❤️</button><button onclick="featureNotice()">💬</button><button onclick="featureNotice()">↗️</button></div></div></section>
-<section class="page hidden" id="chatsPage"><div class="section-card"><h2 id="chatsTitle">Diskisyon</h2><div class="empty"><div class="big">💬</div><p id="chatsEmpty">Diskisyon ou yo ap parèt isit la.</p></div></div></section>
-<section class="page hidden" id="callsPage"><div class="section-card"><h2 id="callsTitle">Apèl</h2><div class="empty"><div class="big">📞</div><p id="callsEmpty">Istwa apèl ou yo ap parèt isit la.</p></div></div></section>
+<div class="app-header"><h2>KONEXA</h2><button class="secondary" onclick="notifyUser()">🔔</button></div>
+<section class="page" id="reelsPage"><div class="reels-screen"><div class="play">▶️</div><h2 style="color:white">KONEXA REELS</h2><p>Dekouvri videyo moun atravè lemonn.</p><p>Videyo yo ap parèt isit la.</p><button class="secondary" onclick="featureNotice()">＋ Pibliye yon Reel</button></div></section>
+<section class="page hidden" id="chatsPage"><div class="section-card"><h2>Diskisyon</h2><div class="empty"><div class="big">💬</div>Diskisyon ou yo ap parèt isit la.</div></div></section>
+<section class="page hidden" id="callsPage"><div class="section-card"><h2>Apèl</h2><div class="empty"><div class="big">📞</div>Istwa apèl ou yo ap parèt isit la.</div></div></section>
+
 <section class="page hidden" id="shopPage">
-<div class="shop-highlight"><h2>🛍️ KONEXA SHOP</h2><p>Achte ak vann sou KONEXA.</p><p class="shop-price">Boutik: 5 USD / mwa · Boost: 1.50 USD / mwa</p></div>
-<div class="section-card"><h2 style="text-align:left">Kòmanse vann sou KONEXA</h2><div class="shop-grid"><div class="shop-tile">🏪<strong>Ouvri boutik</strong><small>Abònman 5 USD/mwa</small></div><div class="shop-tile">🚀<strong>KONEXA Boost</strong><small>1.50 USD/mwa</small></div></div><p class="shop-note">Vandè a peye 6.50 USD pa mwa an total. Abònman ak Boost dwe konfime anvan boutik la aktive.</p><button class="main-btn" onclick="shopSetupNotice()">Mwen vle ouvri Shop mwen</button></div>
-<div class="section-card"><h2 style="text-align:left">Dekouvri pwodwi</h2><input id="shopSearch" type="search" placeholder="Chèche yon pwodwi oswa yon boutik"><select id="shopCategory"><option value="">Tout kategori</option><option>Telefòn ak akseswa</option><option>Elektwonik</option><option>Rad ak soulye</option><option>Bote ak swen</option><option>Lakay</option><option>Lòt</option></select><div class="empty"><div class="big">🛍️</div><p>Pwodwi vandè yo ap parèt isit la lè sistèm boutik la aktive.</p></div></div>
-<div class="section-card"><h2 style="text-align:left">Kijan KONEXA Boost mache?</h2><p>Boost la bay tout pwodwi boutik la plis vizibilite. KONEXA mete 3 pwodwi ki gen plis kantite an stok yo nan seksyon TOP 3 BOOST la. Seleksyon an ajiste otomatikman lè stok yo chanje.</p><p class="shop-note">Achtè yo kontakte vandè yo dirèkteman. Peman pou pwodwi a fèt ant achtè a ak vandè a.</p></div>
+<div class="shop-highlight"><h2>🛍️ KONEXA SHOP</h2><p>Achte ak vann sou KONEXA.</p><p class="shop-price">Shop: 5 USD/mwa · Boost: 1.50 USD/mwa</p></div>
+<div class="section-card"><h2 style="text-align:left">Kòmanse vann</h2>
+<p class="muted">Abònman Shop la se 5 USD pa mwa. Boost la se 1.50 USD pa mwa. Total la se 6.50 USD pa mwa lè Boost aktive.</p>
+<input id="sellerShopName" placeholder="Non boutik ou">
+<textarea id="sellerDescription" placeholder="Dekri boutik ou"></textarea>
+<input id="sellerPhone" placeholder="Telefòn boutik la">
+<button class="main-btn" onclick="applyForShop()">📩 Mande ouvèti boutik</button>
+<p id="sellerStatus" class="muted"></p>
+</div>
+<div class="section-card"><h2 style="text-align:left">Abònman ak peman</h2>
+<p class="muted">Chwazi mwayen peman ou epi antre referans tranzaksyon an. Demann lan ap rete an atant jiskaske administratè a verifye li.</p>
+<select id="paymentMethod"><option value="card">Kat bankè</option><option value="wallet">Wallet</option><option value="mobile">Mobile money</option><option value="apple">Apple Pay</option><option value="other">Lòt</option></select>
+<input id="paymentReference" placeholder="Referans tranzaksyon / ID peman">
+<label><input id="boostChoice" type="checkbox" style="width:auto"> Aktive Boost (+1.50 USD)</label>
+<button class="main-btn" onclick="requestSubscription()">Voye demann peman</button>
+<p id="paymentStatus" class="muted"></p>
+</div>
+<div class="section-card"><h2 style="text-align:left">Ajoute pwodwi</h2>
+<input id="productName" placeholder="Non pwodwi">
+<textarea id="productDescription" placeholder="Deskripsyon pwodwi"></textarea>
+<input id="productPrice" type="number" min="0" step="0.01" placeholder="Pri an USD">
+<input id="productStock" type="number" min="0" step="1" placeholder="Kantite an stok">
+<select id="productCategory"><option value="">Chwazi kategori</option></select>
+<input id="productImage" type="url" placeholder="Lyen foto pwodwi (opsyonèl)">
+<button class="main-btn" onclick="addProduct()">Ajoute pwodwi</button>
+<p id="productStatus" class="muted"></p>
+</div>
+<div class="section-card"><h2 style="text-align:left">Pwodwi KONEXA Shop</h2>
+<input id="shopSearch" type="search" placeholder="Chèche pwodwi oswa boutik" oninput="renderProducts()">
+<select id="shopCategoryFilter" onchange="renderProducts()"><option value="">Tout kategori</option></select>
+<div id="productsList" class="empty">Ap chaje pwodwi yo...</div>
+</div>
+<div class="section-card"><h2 style="text-align:left">🚀 TOP 3 BOOST</h2><p class="muted">Twa pwodwi ki gen plis kantite an stok nan mitan boutik ki gen Boost aktif yo ap parèt isit la.</p><div id="boostList" class="empty">Ap chaje...</div></div>
 </section>
 
-<section class="page hidden" id="profilePage">
-<div class="section-card">
-<h2 id="profileTitle">Pwofil mwen</h2>
+<section class="page hidden" id="profilePage"><div class="section-card">
+<h2>Pwofil mwen</h2>
 <div class="cover-photo"><img id="coverPreview" class="hidden" alt="Foto kouvèti"></div>
 <img id="avatarPreview" class="profile-avatar" src="https://placehold.co/200x200/e5efff/1769e0?text=K" alt="Foto pwofil">
-<label class="photo-label" for="avatarFile">📸 Chanje foto pwofil</label>
-<input type="file" id="avatarFile" accept="image/*">
-<label class="photo-label" for="coverFile">🖼️ Chanje foto kouvèti</label>
-<input type="file" id="coverFile" accept="image/*">
+<label class="photo-label" for="avatarFile">📸 Chanje foto pwofil</label><input type="file" id="avatarFile" accept="image/*">
+<label class="photo-label" for="coverFile">🖼️ Chanje foto kouvèti</label><input type="file" id="coverFile" accept="image/*">
 <div class="profile-info"><h3 id="welcomeName">Itilizatè KONEXA</h3><p id="welcomeUsername"></p><p id="welcomeEmail"></p></div>
-<div class="profile-form">
 <label>Non konplè</label><input id="editFullname" placeholder="Non konplè">
 <label>Non itilizatè</label><input id="editUsername" placeholder="Non itilizatè">
-<label>Nimewo telefòn</label><input id="editPhone" type="tel" placeholder="Nimewo telefòn">
+<label>Nimewo telefòn</label><input id="editPhone" placeholder="Nimewo telefòn">
 <label>Biyografi</label><textarea id="editBio" placeholder="Pale yon ti kras de ou..."></textarea>
 <label>🌍 Lang aplikasyon an</label><select id="profileLanguage" onchange="changeLanguage(this.value)"></select>
-<button class="main-btn" onclick="saveProfile()" id="saveProfileBtn">💾 Anrejistre pwofil mwen</button>
-<p id="profileStatus" class="profile-status"></p>
-</div>
-<button class="main-btn" onclick="logout()" id="logoutButton">Dekonekte</button>
-</div>
-</section>
+<button class="main-btn" onclick="saveProfile()">💾 Anrejistre pwofil mwen</button><p id="profileStatus" class="muted"></p>
+<button class="main-btn" id="adminOpenBtn" onclick="openTab('admin')" style="display:none">🛡️ Administrasyon Shop</button>
+<button class="main-btn" onclick="logout()">Dekonekte</button>
+</div></section>
+
+<section class="page hidden" id="adminPage">
+<div class="section-card"><h2>🛡️ Administrasyon KONEXA Shop</h2><p class="muted">Se sèlman kont administratè ki gen dwa wè ak itilize seksyon sa a.</p>
+<button class="secondary" onclick="loadAdminData()">🔄 Rafrechi done</button>
+<h3 style="margin-top:18px">Demann vandè</h3><div id="adminSellers">Ap chaje...</div>
+<h3 style="margin-top:18px">Peman an atant</h3><div id="adminPayments">Ap chaje...</div>
+<h3 style="margin-top:18px">Abònman</h3><div id="adminSubscriptions">Ap chaje...</div>
+</div></section>
 <nav class="bottom-nav">
-<button class="nav-item active" id="navReels" onclick="openTab('reels')"><span class="symbol">▶️</span><span data-key="reels">Reels</span></button>
-<button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">💬</span><span data-key="chats">Diskisyon</span></button>
-<button class="nav-item" id="navCalls" onclick="openTab('calls')"><span class="symbol">📞</span><span data-key="calls">Apèl</span></button>
-<button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">🛍️</span><span data-key="shop">Shop</span></button>
-<button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">👤</span><span data-key="profile">Pwofil</span></button>
-</nav>
-</div>
+<button class="nav-item active" id="navReels" onclick="openTab('reels')"><span class="symbol">▶️</span><span>Reels</span></button>
+<button class="nav-item" id="navChats" onclick="openTab('chats')"><span class="symbol">💬</span><span>Diskisyon</span></button>
+<button class="nav-item" id="navCalls" onclick="openTab('calls')"><span class="symbol">📞</span><span>Apèl</span></button>
+<button class="nav-item" id="navShop" onclick="openTab('shop')"><span class="symbol">🛍️</span><span>Shop</span></button>
+<button class="nav-item" id="navProfile" onclick="openTab('profile')"><span class="symbol">👤</span><span>Pwofil</span></button>
+</nav></div>
 
 <script>
 const SUPABASE_URL="https://xrwnvmyekrwiftamacny.supabase.co";
 const SUPABASE_KEY="sb_publishable_dY0HxSJA1N_hVMAKlVCn1Q_btquU9re";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const languages={ht:"🇭🇹 Kreyòl ayisyen",en:"🇺🇸 English",fr:"🇫🇷 Français",es:"🇪🇸 Español",pt:"🇧🇷 Português",de:"🇩🇪 Deutsch",it:"🇮🇹 Italiano",ar:"🇸🇦 العربية",zh:"🇨🇳 中文",ja:"🇯🇵 日本語",ko:"🇰🇷 한국어",hi:"🇮🇳 हिन्दी",sw:"🇰🇪 Kiswahili",tr:"🇹🇷 Türkçe",ru:"🇷🇺 Русский"};
 const translations={
-ht:{tagline:"Konekte ak tout moun, nenpòt kote.",signup:"Kreye kont ou",login:"Byenveni sou KONEXA",fullname:"Non konplè",username:"Non itilizatè",phone:"Nimewo telefòn",email:"Adrès imel",password:"Modpas (omwen 6 karaktè)",register:"ENSKRI",connect:"KONEKTE",toLogin:"Ou deja gen kont? Konekte",toSignup:"Ou poko gen kont? Enskri",reels:"Reels",chats:"Diskisyon",calls:"Apèl",camera:"Kamera",shop:"Shop",profile:"Pwofil",reelsText:"Dekouvri videyo moun atravè lemonn.",reelsComing:"Videyo yo ap parèt isit la.",chatsEmpty:"Diskisyon ou yo ap parèt isit la.",callsEmpty:"Istwa apèl ou yo ap parèt isit la.",cameraEmpty:"Pataje foto ak videyo ak zanmi ou yo.",cameraButton:"Louvri kamera",profileTitle:"Pwofil mwen",language:"🌍 Lang aplikasyon an",logout:"Dekonekte",languageChoose:"🌍 Chwazi lang ou",notice:"Fonksyon sa a poko disponib. N ap devlope li.",save:"💾 Anrejistre pwofil mwen",bio:"Pale yon ti kras de ou...",avatar:"📸 Chanje foto pwofil",cover:"🖼️ Chanje foto kouvèti"},
-en:{tagline:"Connect with everyone, everywhere.",signup:"Create your account",login:"Welcome to KONEXA",fullname:"Full name",username:"Username",phone:"Phone number",email:"Email address",password:"Password (at least 6 characters)",register:"SIGN UP",connect:"LOG IN",toLogin:"Already have an account? Log in",toSignup:"Don't have an account? Sign up",reels:"Reels",chats:"Chats",calls:"Calls",camera:"Camera",profile:"Profile",reelsText:"Discover videos from around the world.",reelsComing:"Videos will appear here.",chatsEmpty:"Your conversations will appear here.",callsEmpty:"Your call history will appear here.",cameraEmpty:"Share photos and videos with friends.",cameraButton:"Open camera",profileTitle:"My profile",language:"🌍 App language",logout:"Log out",languageChoose:"🌍 Choose your language",notice:"This feature is not available yet.",save:"💾 Save my profile",bio:"Tell people a little about yourself...",avatar:"📸 Change profile photo",cover:"🖼️ Change cover photo"},
-fr:{tagline:"Connectez-vous avec le monde entier.",signup:"Créer un compte",login:"Bienvenue sur KONEXA",fullname:"Nom complet",username:"Nom d'utilisateur",phone:"Numéro de téléphone",email:"Adresse e-mail",password:"Mot de passe (6 caractères minimum)",register:"S'INSCRIRE",connect:"SE CONNECTER",toLogin:"Déjà un compte ? Se connecter",toSignup:"Pas encore de compte ? S'inscrire",reels:"Reels",chats:"Discussions",calls:"Appels",camera:"Caméra",profile:"Profil",reelsText:"Découvrez des vidéos du monde entier.",reelsComing:"Les vidéos apparaîtront ici.",chatsEmpty:"Vos discussions apparaîtront ici.",callsEmpty:"Votre historique d'appels apparaîtra ici.",cameraEmpty:"Partagez des photos et vidéos.",cameraButton:"Ouvrir la caméra",profileTitle:"Mon profil",language:"🌍 Langue de l'application",logout:"Déconnexion",languageChoose:"🌍 Choisissez votre langue",notice:"Cette fonction n'est pas encore disponible.",save:"💾 Enregistrer mon profil",bio:"Parlez un peu de vous...",avatar:"📸 Changer la photo de profil",cover:"🖼️ Changer la photo de couverture"},
-es:{tagline:"Conéctate con todos, en cualquier lugar.",signup:"Crear cuenta",login:"Bienvenido a KONEXA",fullname:"Nombre completo",username:"Nombre de usuario",phone:"Teléfono",email:"Correo electrónico",password:"Contraseña (mínimo 6 caracteres)",register:"REGISTRARSE",connect:"INICIAR SESIÓN",toLogin:"¿Ya tienes una cuenta? Inicia sesión",toSignup:"¿No tienes cuenta? Regístrate",reels:"Reels",chats:"Chats",calls:"Llamadas",camera:"Cámara",profile:"Perfil",reelsText:"Descubre vídeos de todo el mundo.",reelsComing:"Los vídeos aparecerán aquí.",chatsEmpty:"Tus conversaciones aparecerán aquí.",callsEmpty:"Tu historial de llamadas aparecerá aquí.",cameraEmpty:"Comparte fotos y vídeos con tus amigos.",cameraButton:"Abrir cámara",profileTitle:"Mi perfil",language:"🌍 Idioma de la aplicación",logout:"Cerrar sesión",languageChoose:"🌍 Elige tu idioma",notice:"Esta función todavía no está disponible.",save:"💾 Guardar mi perfil",bio:"Cuéntanos algo sobre ti...",avatar:"📸 Cambiar foto de perfil",cover:"🖼️ Cambiar foto de portada"},
-pt:{tagline:"Conecte-se com todos, em qualquer lugar.",signup:"Criar conta",login:"Bem-vindo ao KONEXA",fullname:"Nome completo",username:"Nome de usuário",phone:"Telefone",email:"E-mail",password:"Senha (mínimo 6 caracteres)",register:"CADASTRAR",connect:"ENTRAR",toLogin:"Já tem uma conta? Entrar",toSignup:"Não tem conta? Cadastrar",reels:"Reels",chats:"Conversas",calls:"Chamadas",camera:"Câmera",profile:"Perfil",reelsText:"Descubra vídeos do mundo inteiro.",reelsComing:"Os vídeos aparecerão aqui.",chatsEmpty:"Suas conversas aparecerão aqui.",callsEmpty:"Seu histórico de chamadas aparecerá aqui.",cameraEmpty:"Compartilhe fotos e vídeos.",cameraButton:"Abrir câmera",profileTitle:"Meu perfil",language:"🌍 Idioma do aplicativo",logout:"Sair",languageChoose:"🌍 Escolha seu idioma",notice:"Este recurso ainda não está disponível.",save:"💾 Salvar meu perfil",bio:"Conte um pouco sobre você...",avatar:"📸 Alterar foto do perfil",cover:"🖼️ Alterar foto de capa"}
+ht:{tagline:"Konekte ak tout moun, nenpòt kote.",signup:"Kreye kont ou",login:"Byenveni sou KONEXA",fullname:"Non konplè",username:"Non itilizatè",phone:"Nimewo telefòn",email:"Adrès imel",password:"Modpas (omwen 6 karaktè)",register:"ENSKRI",connect:"KONEKTE",toLogin:"Ou deja gen kont? Konekte",toSignup:"Ou poko gen kont? Enskri",reels:"Reels",chats:"Diskisyon",calls:"Apèl",shop:"Shop",profile:"Pwofil",reelsText:"Dekouvri videyo moun atravè lemonn.",reelsComing:"Videyo yo ap parèt isit la.",chatsEmpty:"Diskisyon ou yo ap parèt isit la.",callsEmpty:"Istwa apèl ou yo ap parèt isit la.",profileTitle:"Pwofil mwen",logout:"Dekonekte",languageChoose:"🌍 Chwazi lang ou",notice:"Fonksyon sa a poko disponib.",save:"💾 Anrejistre pwofil mwen",bio:"Pale yon ti kras de ou..."},
+en:{tagline:"Connect with everyone, everywhere.",signup:"Create your account",login:"Welcome to KONEXA",fullname:"Full name",username:"Username",phone:"Phone number",email:"Email address",password:"Password (at least 6 characters)",register:"SIGN UP",connect:"LOG IN",toLogin:"Already have an account? Log in",toSignup:"Don't have an account? Sign up",reels:"Reels",chats:"Chats",calls:"Calls",shop:"Shop",profile:"Profile",reelsText:"Discover videos from around the world.",reelsComing:"Videos will appear here.",chatsEmpty:"Your conversations will appear here.",callsEmpty:"Your call history will appear here.",profileTitle:"My profile",logout:"Log out",languageChoose:"🌍 Choose your language",notice:"This feature is not available yet.",save:"💾 Save my profile",bio:"Tell people a little about yourself..."},
+fr:{tagline:"Connectez-vous avec le monde entier.",signup:"Créer un compte",login:"Bienvenue sur KONEXA",fullname:"Nom complet",username:"Nom d'utilisateur",phone:"Numéro de téléphone",email:"Adresse e-mail",password:"Mot de passe (6 caractères minimum)",register:"S'INSCRIRE",connect:"SE CONNECTER",toLogin:"Déjà un compte ? Se connecter",toSignup:"Pas encore de compte ? S'inscrire",reels:"Reels",chats:"Discussions",calls:"Appels",shop:"Boutique",profile:"Profil",reelsText:"Découvrez des vidéos du monde entier.",reelsComing:"Les vidéos apparaîtront ici.",chatsEmpty:"Vos discussions apparaîtront ici.",callsEmpty:"Votre historique d'appels apparaîtra ici.",profileTitle:"Mon profil",logout:"Déconnexion",languageChoose:"🌍 Choisissez votre langue",notice:"Cette fonction n'est pas encore disponible.",save:"💾 Enregistrer mon profil",bio:"Parlez un peu de vous..."},
+es:{tagline:"Conéctate con todos, en cualquier lugar.",signup:"Crear cuenta",login:"Bienvenido a KONEXA",fullname:"Nombre completo",username:"Nombre de usuario",phone:"Teléfono",email:"Correo electrónico",password:"Contraseña (mínimo 6 caracteres)",register:"REGISTRARSE",connect:"INICIAR SESIÓN",toLogin:"¿Ya tienes una cuenta? Inicia sesión",toSignup:"¿No tienes cuenta? Regístrate",reels:"Reels",chats:"Chats",calls:"Llamadas",shop:"Tienda",profile:"Perfil",reelsText:"Descubre vídeos de todo el mundo.",reelsComing:"Los vídeos aparecerán aquí.",chatsEmpty:"Tus conversaciones aparecerán aquí.",callsEmpty:"Tu historial de llamadas aparecerá aquí.",profileTitle:"Mi perfil",logout:"Cerrar sesión",languageChoose:"🌍 Elige tu idioma",notice:"Esta función todavía no está disponible.",save:"💾 Guardar mi perfil",bio:"Cuéntanos algo sobre ti..."},
+pt:{tagline:"Conecte-se com todos, em qualquer lugar.",signup:"Criar conta",login:"Bem-vindo ao KONEXA",fullname:"Nome completo",username:"Nome de usuário",phone:"Telefone",email:"E-mail",password:"Senha (mínimo 6 caracteres)",register:"CADASTRAR",connect:"ENTRAR",toLogin:"Já tem uma conta? Entrar",toSignup:"Não tem conta? Cadastrar",reels:"Reels",chats:"Conversas",calls:"Chamadas",shop:"Loja",profile:"Perfil",reelsText:"Descubra vídeos do mundo inteiro.",reelsComing:"Os vídeos aparecerão aqui.",chatsEmpty:"Suas conversas aparecerão aqui.",callsEmpty:"Seu histórico de chamadas aparecerá aqui.",profileTitle:"Meu perfil",logout:"Sair",languageChoose:"🌍 Escolha seu idioma",notice:"Este recurso ainda não está disponível.",save:"💾 Salvar meu perfil",bio:"Conte um pouco sobre você..."}
 };
-// Lòt lang yo rete disponib nan meni an; tèks ki poko tradui yo itilize Kreyòl kòm baz.
-let currentLanguage="ht",currentProfile={},currentUser=null;
-function fillLanguageSelects(){["authLanguage","profileLanguage"].forEach(id=>{const s=document.getElementById(id);if(!s)return;s.innerHTML="";Object.entries(languages).forEach(([c,n])=>{const o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o)})})}
+let currentLanguage="ht",currentProfile={},currentUser=null,isAdmin=false,products=[],categories=[],mySeller=null;
+function fillLanguageSelects(){["authLanguage","profileLanguage"].forEach(id=>{const s=document.getElementById(id);if(!s)return;s.innerHTML="";Object.entries(languages).forEach(([c,n])=>{let o=document.createElement("option");o.value=c;o.textContent=n;s.appendChild(o)})})}
 function changeLanguage(code){if(!languages[code])code="ht";currentLanguage=code;const t=translations[code]||translations.ht;document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";
-const set=(id,v)=>{const e=document.getElementById(id);if(e&&v)e.textContent=v};
-set("tagline",t.tagline);set("signupTitle",t.signup);set("loginTitle",t.login);set("signupBtn",t.register);set("loginBtn",t.connect);set("toLogin",t.toLogin);set("toSignup",t.toSignup);set("reelsText",t.reelsText);set("reelsComing",t.reelsComing);set("chatsTitle",t.chats);set("callsTitle",t.calls);set("cameraTitle",t.camera);set("chatsEmpty",t.chatsEmpty);set("callsEmpty",t.callsEmpty);set("cameraEmpty",t.cameraEmpty);set("cameraButton",t.cameraButton);set("profileTitle",t.profileTitle);set("languageLabel",t.language);set("authLanguageLabel",t.languageChoose);set("logoutButton",t.logout);set("saveProfileBtn",t.save);
-["fullname","username","phone","email","password"].forEach(k=>{const e=document.getElementById(k);if(e)e.placeholder=t[k]||translations.ht[k]});
-const le=document.getElementById("loginEmail");if(le)le.placeholder=t.email;const lp=document.getElementById("loginPassword");if(lp)lp.placeholder="Password";
-document.querySelectorAll("[data-key]").forEach(e=>{const k=e.dataset.key;e.textContent=t[k]||translations.ht[k]||k});
+const set=(id,v)=>{let e=document.getElementById(id);if(e&&v)e.textContent=v};
+set("tagline",t.tagline);let sh=document.querySelector("#signup h2"),lh=document.querySelector("#login h2");if(sh)sh.textContent=t.signup;if(lh)lh.textContent=t.login;set("signupBtn",t.register);set("loginBtn",t.connect);set("reelsText",t.reelsText);set("reelsComing",t.reelsComing);set("profileTitle",t.profileTitle);
+["fullname","username","phone","email","password"].forEach(k=>{let e=document.getElementById(k);if(e)e.placeholder=t[k]||translations.ht[k]});
+let le=document.getElementById("loginEmail");if(le)le.placeholder=t.email;let lp=document.getElementById("loginPassword");if(lp)lp.placeholder=t.password;
 document.getElementById("authLanguage").value=code;document.getElementById("profileLanguage").value=code;
 try{localStorage.setItem("konexa_language",code)}catch(e){}
 }
-fillLanguageSelects();let savedLanguage="";try{savedLanguage=localStorage.getItem("konexa_language")||""}catch(e){}const browserLanguage=(navigator.language||"ht").split("-")[0].toLowerCase();changeLanguage(languages[savedLanguage]?savedLanguage:(languages[browserLanguage]?browserLanguage:"ht"));
-function openTab(tab){["reels","chats","calls","shop","profile"].forEach(n=>{document.getElementById(n+"Page").classList.toggle("hidden",n!==tab);document.getElementById("nav"+n[0].toUpperCase()+n.slice(1)).classList.toggle("active",n===tab)});window.scrollTo(0,0)}
-function showHome(){document.getElementById("authArea").classList.add("hidden");document.getElementById("app").classList.remove("hidden");openTab("reels")}
-function showSignup(){document.getElementById("signup").classList.remove("hidden");document.getElementById("login").classList.add("hidden");showMessage("")}
-function showLogin(){document.getElementById("signup").classList.add("hidden");document.getElementById("login").classList.remove("hidden");showMessage("")}
-function showMessage(m,success=false){const e=document.getElementById("message");e.textContent=m;e.style.color=success?"green":"red"}
+fillLanguageSelects();let stored="";try{stored=localStorage.getItem("konexa_language")||""}catch(e){}let browser=(navigator.language||"ht").split("-")[0].toLowerCase();changeLanguage(languages[stored]?stored:(languages[browser]?browser:"ht"));
+function msg(id,text,ok=false){let e=document.getElementById(id);if(e){e.textContent=text;e.style.color=ok?"green":"#b91c1c"}}
 function featureNotice(){alert((translations[currentLanguage]||translations.ht).notice)}
-function shopSetupNotice(){alert("Pwochen etap la se konekte Shop la ak bazdone a, epi mete sistèm verifikasyon abònman 6.50 USD/mwa a. Boutik la poko aktive pou peman.") }
 function notifyUser(){featureNotice()}
-
-async function register(){const btn=document.getElementById("signupBtn");const fullname=document.getElementById("fullname").value.trim(),username=document.getElementById("username").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
-if(!fullname||!username||!email||!password)return showMessage("Tanpri ranpli tout chan obligatwa yo.");if(password.length<6)return showMessage("Modpas la dwe gen omwen 6 karaktè.");
-btn.disabled=true;btn.textContent="...";try{const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullname,username,phone,language:currentLanguage}}});if(error)throw error;if(data.session)await loadProfile();else showMessage("Kont ou kreye! Verifye imel ou pou konfime enskripsyon an.",true)}catch(e){showMessage(e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).register}}
-async function login(){const btn=document.getElementById("loginBtn"),email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;if(!email||!password)return showMessage("Antre imel ou ak modpas ou.");btn.disabled=true;btn.textContent="...";try{const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;await loadProfile()}catch(e){showMessage(e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).connect}}
-
-function previewImage(inputId,previewId){document.getElementById(inputId).addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Tanpri chwazi yon foto.");e.target.value="";return}if(file.size>5*1024*1024){alert("Foto a pa dwe depase 5 MB.");e.target.value="";return}const p=document.getElementById(previewId);p.src=URL.createObjectURL(file);p.classList.remove("hidden")})}
+function showSignup(){document.getElementById("signup").classList.remove("hidden");document.getElementById("login").classList.add("hidden");msg("message","")}
+function showLogin(){document.getElementById("signup").classList.add("hidden");document.getElementById("login").classList.remove("hidden");msg("message","")}
+function openTab(tab){const tabs=["reels","chats","calls","shop","profile","admin"];tabs.forEach(n=>{let p=document.getElementById(n+"Page");if(p)p.classList.toggle("hidden",n!==tab);let b=document.getElementById("nav"+n[0].toUpperCase()+n.slice(1));if(b)b.classList.toggle("active",n===tab)});if(tab==="shop")loadShop();if(tab==="admin")loadAdminData();window.scrollTo(0,0)}
+function showHome(){document.getElementById("authArea").classList.add("hidden");document.getElementById("app").classList.remove("hidden");openTab("reels")}
+async function register(){let btn=document.getElementById("signupBtn"),full=fullname.value.trim(),user=username.value.trim(),tel=phone.value.trim(),mail=email.value.trim(),pass=password.value;if(!full||!user||!mail||!pass)return msg("message","Tanpri ranpli non, non itilizatè, imel ak modpas.");if(pass.length<6)return msg("message","Modpas la dwe gen omwen 6 karaktè.");btn.disabled=true;try{let {data,error}=await supabaseClient.auth.signUp({email:mail,password:pass,options:{data:{full_name:full,username:user,phone:tel,language:currentLanguage}}});if(error)throw error;if(data.session)await loadProfile();else msg("message","Kont ou kreye! Verifye imel ou pou konfime enskripsyon an.",true)}catch(e){msg("message",e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).register}}
+async function login(){let btn=document.getElementById("loginBtn"),mail=loginEmail.value.trim(),pass=loginPassword.value;if(!mail||!pass)return msg("message","Antre imel ou ak modpas ou.");btn.disabled=true;try{let {error}=await supabaseClient.auth.signInWithPassword({email:mail,password:pass});if(error)throw error;await loadProfile()}catch(e){msg("message",e.message)}finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).connect}}
+function previewImage(inputId,previewId){document.getElementById(inputId).addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")||f.size>5*1024*1024){alert("Chwazi yon foto ki pa depase 5 MB.");e.target.value="";return}let p=document.getElementById(previewId);p.src=URL.createObjectURL(f);p.classList.remove("hidden")})}
 previewImage("avatarFile","avatarPreview");previewImage("coverFile","coverPreview");
-async function uploadProfileImage(file,type){if(!file||!currentUser)return null;const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${currentUser.id}/${type}-${Date.now()}.${ext}`;const {data,error}=await supabaseClient.storage.from("konexa-profiles").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return supabaseClient.storage.from("konexa-profiles").getPublicUrl(data.path).data.publicUrl}
+async function uploadProfileImage(file,type){if(!file||!currentUser)return null;let ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");let path=`${currentUser.id}/${type}-${Date.now()}.${ext}`;let {data,error}=await supabaseClient.storage.from("konexa-profiles").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;return supabaseClient.storage.from("konexa-profiles").getPublicUrl(data.path).data.publicUrl}
+async function loadProfile(){let {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user){showLogin();return}currentUser=user;let {data:profile,error}=await supabaseClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error)throw error;currentProfile=profile||{};let m=user.user_metadata||{},full=currentProfile.full_name||m.full_name||"",uname=currentProfile.username||m.username||"",tel=currentProfile.phone||m.phone||"";
+welcomeName.textContent=full||"Itilizatè KONEXA";welcomeUsername.textContent=uname?"@"+uname:"";welcomeEmail.textContent=user.email||"";editFullname.value=full;editUsername.value=uname;editPhone.value=tel;editBio.value=currentProfile.bio||"";
+avatarPreview.src=currentProfile.avatar_url||"https://placehold.co/200x200/e5efff/1769e0?text=K";if(currentProfile.cover_url){coverPreview.src=currentProfile.cover_url;coverPreview.classList.remove("hidden")}else{coverPreview.removeAttribute("src");coverPreview.classList.add("hidden")}
+let lang=currentProfile.language||m.language;if(lang&&languages[lang])changeLanguage(lang);isAdmin=!!currentProfile.is_admin;adminOpenBtn.style.display=isAdmin?"block":"none";await loadMySeller();showHome()}
+async function saveProfile(){if(!currentUser)return alert("Ou dwe konekte anvan.");let full=editFullname.value.trim(),uname=editUsername.value.trim(),tel=editPhone.value.trim(),bio=editBio.value.trim();if(!full||!uname)return msg("profileStatus","Non ak non itilizatè obligatwa.");let btn=document.querySelector("#profilePage .main-btn");btn.disabled=true;try{let av=currentProfile.avatar_url||null,cv=currentProfile.cover_url||null;let af=avatarFile.files[0],cf=coverFile.files[0];if(af)av=await uploadProfileImage(af,"avatar");if(cf)cv=await uploadProfileImage(cf,"cover");let payload={id:currentUser.id,full_name:full,username:uname,phone:tel,email:currentUser.email,bio,avatar_url:av,cover_url:cv,language:currentLanguage};let {data,error}=await supabaseClient.from("profiles").upsert(payload,{onConflict:"id"}).select().single();if(error)throw error;currentProfile=data;welcomeName.textContent=full;welcomeUsername.textContent="@"+uname;avatarFile.value="";coverFile.value="";msg("profileStatus","Pwofil ou anrejistre avèk siksè! 🎉",true)}catch(e){msg("profileStatus","Erè: "+e.message)}finally{btn.disabled=false}}
+async function logout(){let {error}=await supabaseClient.auth.signOut();if(error)return alert(error.message);currentUser=null;currentProfile={};isAdmin=false;document.getElementById("app").classList.add("hidden");document.getElementById("authArea").classList.remove("hidden");showLogin()}
 
-async function loadProfile(){const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user){showLogin();return}currentUser=user;
-const {data:profile,error}=await supabaseClient.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){showMessage("Pwoblèm pandan chajman pwofil la: "+error.message);return}
-currentProfile=profile||{};const m=user.user_metadata||{},fullname=currentProfile.full_name||m.full_name||"",username=currentProfile.username||m.username||"",phone=currentProfile.phone||m.phone||"";
-document.getElementById("welcomeName").textContent=fullname||"Itilizatè KONEXA";document.getElementById("welcomeUsername").textContent=username?"@"+username:"";document.getElementById("welcomeEmail").textContent=user.email||"";
-document.getElementById("editFullname").value=fullname;document.getElementById("editUsername").value=username;document.getElementById("editPhone").value=phone;document.getElementById("editBio").value=currentProfile.bio||"";
-const av=document.getElementById("avatarPreview"),cv=document.getElementById("coverPreview");av.src=currentProfile.avatar_url||"https://placehold.co/200x200/e5efff/1769e0?text=K";if(currentProfile.cover_url){cv.src=currentProfile.cover_url;cv.classList.remove("hidden")}else{cv.removeAttribute("src");cv.classList.add("hidden")}
-const lang=currentProfile.language||m.language;if(lang&&languages[lang])changeLanguage(lang);showHome()}
+/* SHOP */
+async function loadMySeller(){if(!currentUser)return;let {data,error}=await supabaseClient.from("shop_sellers").select("*").eq("user_id",currentUser.id).maybeSingle();if(error){console.warn("Seller:",error.message);return}mySeller=data||null;if(mySeller){sellerShopName.value=mySeller.shop_name||"";sellerDescription.value=mySeller.description||"";sellerPhone.value=mySeller.phone||"";msg("sellerStatus","Estati demann boutik la: "+(mySeller.status||"pending"),true)}}
+async function applyForShop(){if(!currentUser)return;let name=sellerShopName.value.trim();if(!name)return msg("sellerStatus","Antre non boutik ou.");let payload={user_id:currentUser.id,shop_name:name,description:sellerDescription.value.trim(),phone:sellerPhone.value.trim(),status:"pending"};try{let q=mySeller?supabaseClient.from("shop_sellers").update(payload).eq("id",mySeller.id).select().single():supabaseClient.from("shop_sellers").insert(payload).select().single();let {data,error}=await q;if(error)throw error;mySeller=data;msg("sellerStatus","Demann boutik ou voye. Administratè a dwe apwouve li.",true)}catch(e){msg("sellerStatus","Erè: "+e.message)}}
+async function requestSubscription(){if(!mySeller)return msg("paymentStatus","Ou dwe voye demann ouvèti boutik anvan.");if(mySeller.status!=="approved"&&mySeller.status!=="active")return msg("paymentStatus","Administratè a dwe apwouve demann boutik ou anvan peman.");let ref=paymentReference.value.trim();if(!ref)return msg("paymentStatus","Antre referans tranzaksyon an.");let boost=boostChoice.checked,shopPrice=5,boostPrice=boost?1.5:0,total=shopPrice+boostPrice;try{let {data:sub,error:se}=await supabaseClient.from("shop_subscriptions").insert({seller_id:mySeller.id,shop_price:shopPrice,boost_enabled:boost,boost_price:boostPrice,billing_period:"monthly",status:"pending"}).select().single();if(se)throw se;let {error:pe}=await supabaseClient.from("shop_payments").insert({seller_id:mySeller.id,subscription_id:sub.id,amount:total,currency:"USD",payment_method:paymentMethod.value,transaction_reference:ref,status:"pending"});if(pe)throw pe;msg("paymentStatus",`Demann peman ${total.toFixed(2)} USD voye. Li an atant verifikasyon administratè a.`,true)}catch(e){msg("paymentStatus","Erè: "+e.message)}}
+async function loadShop(){await loadMySeller();let {data:cats,error:ce}=await supabaseClient.from("shop_categories").select("*").order("name");if(!ce){categories=cats||[];let opts='<option value="">Chwazi kategori</option>',filters='<option value="">Tout kategori</option>';categories.forEach(c=>{opts+=`<option value="${c.id}">${escapeHtml(c.name)}</option>`;filters+=`<option value="${c.id}">${escapeHtml(c.name)}</option>`});productCategory.innerHTML=opts;shopCategoryFilter.innerHTML=filters}
+let {data,error}=await supabaseClient.from("shop_products").select("id,seller_id,category_id,name,description,price,stock,image_url,status,created_at").eq("status","active").order("created_at",{ascending:false});if(error){productsList.textContent="Erè chajman pwodwi: "+error.message;return}products=data||[];renderProducts();renderBoost()}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProducts(){let q=(shopSearch.value||"").toLowerCase(),cat=shopCategoryFilter.value;let list=products.filter(p=>(!cat||p.category_id===cat)&&(`${p.name} ${p.description||""}`.toLowerCase().includes(q)));productsList.innerHTML=list.length?list.map(p=>`<div class="item"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||"")}</p><p><b>${Number(p.price||0).toFixed(2)} USD</b> · Stok: ${Number(p.stock||0)}</p>${p.image_url?`<a href="${escapeHtml(p.image_url)}" target="_blank" rel="noopener">Gade foto</a>`:""}<p class="muted">ID vandè: ${escapeHtml(p.seller_id)}</p></div>`).join(""):'<div class="empty">Pa gen pwodwi ki koresponn.</div>'}
+async function addProduct(){if(!mySeller||!["approved","active"].includes(mySeller.status))return msg("productStatus","Boutik ou dwe apwouve anvan ou ajoute pwodwi.");let name=productName.value.trim(),price=Number(productPrice.value),stock=Number(productStock.value);if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0)return msg("productStatus","Tanpri antre non, pri ak kantite stok ki valab.");try{let {error}=await supabaseClient.from("shop_products").insert({seller_id:mySeller.id,category_id:productCategory.value||null,name,description:productDescription.value.trim(),price,stock,image_url:productImage.value.trim()||null,status:"active"});if(error)throw error;productName.value=productDescription.value=productPrice.value=productStock.value=productImage.value="";msg("productStatus","Pwodwi a ajoute avèk siksè.",true);await loadShop()}catch(e){msg("productStatus","Erè: "+e.message)}}
+async function renderBoost(){let {data:subs,error}=await supabaseClient.from("shop_subscriptions").select("seller_id,boost_enabled,status,expires_at").eq("boost_enabled",true).eq("status","active");if(error){boostList.textContent="Boost pa disponib: "+error.message;return}let ids=(subs||[]).filter(s=>!s.expires_at||new Date(s.expires_at)>new Date()).map(s=>s.seller_id);let top=products.filter(p=>ids.includes(p.seller_id)&&p.status==="active").sort((a,b)=>Number(b.stock)-Number(a.stock)).slice(0,3);boostList.innerHTML=top.length?top.map((p,i)=>`<div class="item"><h3>TOP ${i+1} · ${escapeHtml(p.name)}</h3><p>Stok: ${p.stock} · ${Number(p.price).toFixed(2)} USD</p></div>`).join(""):'<div class="empty">Pa gen pwodwi Boost aktif pou kounye a.</div>'}
 
-async function saveProfile(){if(!currentUser){alert("Ou dwe konekte anvan.");return}const btn=document.getElementById("saveProfileBtn"),status=document.getElementById("profileStatus"),fullname=document.getElementById("editFullname").value.trim(),username=document.getElementById("editUsername").value.trim(),phone=document.getElementById("editPhone").value.trim(),bio=document.getElementById("editBio").value.trim();
-if(!fullname||!username){status.style.color="red";status.textContent="Non ak non itilizatè obligatwa.";return}
-btn.disabled=true;btn.textContent="Anrejistreman...";status.textContent="";
-try{let avatarUrl=currentProfile.avatar_url||null,coverUrl=currentProfile.cover_url||null;const af=document.getElementById("avatarFile").files[0],cf=document.getElementById("coverFile").files[0];if(af)avatarUrl=await uploadProfileImage(af,"avatar");if(cf)coverUrl=await uploadProfileImage(cf,"cover");
-const payload={id:currentUser.id,full_name:fullname,username,phone,email:currentUser.email,bio,avatar_url:avatarUrl,cover_url:coverUrl,language:currentLanguage};
-const {data,error}=await supabaseClient.from("profiles").upsert(payload,{onConflict:"id"}).select().single();if(error)throw error;currentProfile=data;document.getElementById("welcomeName").textContent=fullname;document.getElementById("welcomeUsername").textContent="@"+username;document.getElementById("avatarFile").value="";document.getElementById("coverFile").value="";status.style.color="green";status.textContent="Pwofil ou anrejistre avèk siksè! 🎉"
-}catch(e){status.style.color="red";status.textContent="Erè: "+e.message}
-finally{btn.disabled=false;btn.textContent=(translations[currentLanguage]||translations.ht).save}}
-
-async function logout(){const {error}=await supabaseClient.auth.signOut();if(error){showMessage(error.message);return}currentUser=null;currentProfile={};document.getElementById("loginEmail").value="";document.getElementById("loginPassword").value="";document.getElementById("app").classList.add("hidden");document.getElementById("authArea").classList.remove("hidden");showLogin()}
-async function initializeApp(){const {data:{session}}=await supabaseClient.auth.getSession();if(session)await loadProfile();else showSignup()}
+/* ADMIN */
+async function loadAdminData(){if(!isAdmin){alert("Aksè administratè pa otorize.");openTab("profile");return}
+let [s,p,u]=await Promise.all([
+supabaseClient.from("shop_sellers").select("*").order("created_at",{ascending:false}),
+supabaseClient.from("shop_payments").select("*").eq("status","pending").order("created_at",{ascending:false}),
+supabaseClient.from("shop_subscriptions").select("*").order("created_at",{ascending:false})
+]);
+adminSellers.innerHTML=s.error?"Erè: "+escapeHtml(s.error.message):(s.data||[]).length?s.data.map(x=>`<div class="item"><h3>${escapeHtml(x.shop_name)}</h3><p>${escapeHtml(x.description||"")} · ${escapeHtml(x.phone||"")}</p><p>Vandè: ${escapeHtml(x.user_id)} · Estati: <b>${escapeHtml(x.status)}</b></p><div class="item-actions"><button class="secondary" onclick="setSellerStatus('${x.id}','approved')">Apwouve</button><button class="danger" onclick="setSellerStatus('${x.id}','rejected')">Refize</button></div></div>`).join(""):'Pa gen demann vandè.';
+adminPayments.innerHTML=p.error?"Erè: "+escapeHtml(p.error.message):(p.data||[]).length?p.data.map(x=>`<div class="item"><h3>${Number(x.amount).toFixed(2)} ${escapeHtml(x.currency)}</h3><p>Metòd: ${escapeHtml(x.payment_method)} · Referans: ${escapeHtml(x.transaction_reference)}</p><p>Vandè ID: ${escapeHtml(x.seller_id)} · Peman ID: ${escapeHtml(x.id)}</p><button class="secondary" onclick="approvePayment('${x.id}','${x.subscription_id}')">Konfime peman</button> <button class="danger" onclick="failPayment('${x.id}')">Make echwe</button></div>`).join(""):'Pa gen peman an atant.';
+adminSubscriptions.innerHTML=u.error?"Erè: "+escapeHtml(u.error.message):(u.data||[]).length?u.data.map(x=>`<div class="item"><p>Abònman: ${escapeHtml(x.id)}</p><p>Vandè: ${escapeHtml(x.seller_id)} · ${Number(x.total_amount).toFixed(2)} USD · Boost: ${x.boost_enabled?"Wi":"Non"}</p><p>Estati: <b>${escapeHtml(x.status)}</b></p></div>`).join(""):'Pa gen abònman.';
+}
+async function setSellerStatus(id,status){if(!isAdmin)return;let {error}=await supabaseClient.from("shop_sellers").update({status}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
+async function approvePayment(paymentId,subscriptionId){if(!isAdmin)return;if(!confirm("Èske ou verifye peman sa a toutbon?"))return;try{let now=new Date().toISOString();let {error:pe}=await supabaseClient.from("shop_payments").update({status:"paid",paid_at:now}).eq("id",paymentId);if(pe)throw pe;let {error:se}=await supabaseClient.from("shop_subscriptions").update({status:"active",starts_at:now,expires_at:new Date(Date.now()+30*24*60*60*1000).toISOString()}).eq("id",subscriptionId);if(se)throw se;alert("Peman konfime; abònman aktive.");loadAdminData()}catch(e){alert("Erè: "+e.message)}}
+async function failPayment(id){if(!isAdmin)return;let {error}=await supabaseClient.from("shop_payments").update({status:"failed"}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
+async function initializeApp(){let {data:{session}}=await supabaseClient.auth.getSession();if(session)await loadProfile();else showSignup()}
 supabaseClient.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){document.getElementById("app").classList.add("hidden");document.getElementById("authArea").classList.remove("hidden");showLogin()}});
 initializeApp();
 </script>
